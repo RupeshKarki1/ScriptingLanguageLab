@@ -1,0 +1,4 @@
+# Runtime-generated files (uploaded files, outbox emails, demo text files)
+uploads/
+outbox/
+data/
