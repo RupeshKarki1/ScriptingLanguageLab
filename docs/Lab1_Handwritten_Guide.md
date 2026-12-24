@@ -2,8 +2,8 @@
 
 **Lab:** Scripting Language · BCA 4th Semester  
 **Lab Set:** 1 — JavaScript Practice Questions (39 questions)  
-**Live site:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/  
-**Print-ready outputs:** `docs/Lab1_Outputs.pdf` (each page shows the full URL of its output)
+**Run locally:** start the PHP built-in server from the project root (`C:\xampp\php\php.exe -S localhost:8000 -t .`) and open `http://localhost:8000/lab1/index.html`  
+**Print-ready outputs:** `docs/Lab1_Outputs.pdf` (landscape A4, actual full browser-window screenshots with localhost URL)
 
 This guide gives you, for every question:
 
@@ -36,7 +36,7 @@ function reverseNumber(num) {
 ```
 **Example:** `reverseNumber(12345) → 54321`, `reverseNumber(-1200) → -21`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q01.html
+**Output URL:** http://localhost:8000/lab1/q01.html
 
 ---
 
@@ -59,7 +59,7 @@ function alphabeticalOrder(str) {
 ```
 **Output:** `alphabeticalOrder('webmaster') → 'abeemrstw'`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q02.html
+**Output URL:** http://localhost:8000/lab1/q02.html
 
 ---
 
@@ -83,7 +83,7 @@ function countVowels(str) {
 ```
 **Output:** `countVowels('JavaScript Programming') → 6`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q03.html
+**Output URL:** http://localhost:8000/lab1/q03.html
 
 ---
 
@@ -108,7 +108,7 @@ function upperFirstLetter(str) {
 ```
 **Output:** `upperFirstLetter('hello world from javascript') → 'Hello World From Javascript'`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q04.html
+**Output URL:** http://localhost:8000/lab1/q04.html
 
 ---
 
@@ -156,7 +156,7 @@ showCurrentDate();
 2026 December 24 Thursday
 ```
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q05.html
+**Output URL:** http://localhost:8000/lab1/q05.html
 
 ---
 
@@ -191,7 +191,7 @@ console.log('Days left: ' + daysUntilChristmas());
 ```
 **Output (on 24 Dec 2026):** `Days left: 1`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q06.html
+**Output URL:** http://localhost:8000/lab1/q06.html
 
 ---
 
@@ -224,7 +224,7 @@ function calculate() {
 
 **Output for 12 and 4:** Addition = 16, Subtraction = 8, Multiplication = 48, Division = 3
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q07.html
+**Output URL:** http://localhost:8000/lab1/q07.html
 
 ---
 
@@ -251,7 +251,7 @@ function compare() {
 ```
 **Output for 12 and 7:** Larger = 12, Smaller = 7
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q08.html
+**Output URL:** http://localhost:8000/lab1/q08.html
 
 ---
 
@@ -286,7 +286,7 @@ function compareThree() {
 ```
 **Output for 12, 45, 7:** Largest = 45, Smallest = 7
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q09.html
+**Output URL:** http://localhost:8000/lab1/q09.html
 
 ---
 
@@ -318,7 +318,7 @@ console.log(findLargest([14, 27, 5, 89, 33, 61]));   // 89
 ```
 **Output:** Array `[14, 27, 5, 89, 33, 61]` → Largest = 89
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q10.html
+**Output URL:** http://localhost:8000/lab1/q10.html
 
 ---
 
@@ -349,7 +349,7 @@ console.log(findSmallest([14, 27, 5, 89, 33, 61]));   // 5
 ```
 **Output:** Array `[14, 27, 5, 89, 33, 61]` → Smallest = 5
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q11.html
+**Output URL:** http://localhost:8000/lab1/q11.html
 
 ---
 
@@ -375,7 +375,7 @@ console.log(checkArray(42));          // false
 ```
 **Output examples:** `[1,2,3]` → true; `[]` → true; `"hello"` → false; `42` → false; `{name: "dog"}` → false; `null` → false
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q12.html
+**Output URL:** http://localhost:8000/lab1/q12.html
 
 ---
 
@@ -399,7 +399,7 @@ console.log(myColor.join('-'));    // Red-Green-White-Black
 ```
 **Output:** `Red,Green,White,Black` and `Red+Green+White+Black`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q13.html
+**Output URL:** http://localhost:8000/lab1/q13.html
 
 ---
 
@@ -426,7 +426,7 @@ console.log(sortArray(arr1).join(','));
 
 **Note:** The printed question has `3` twice in the sample array but shows `-3` in the sample output. If the second `3` is taken as `-3`, the output becomes `-4,-3,1,2,3,5,6,7,8`, matching the printed sample output.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q14.html
+**Output URL:** http://localhost:8000/lab1/q14.html
 
 ---
 
@@ -469,7 +469,7 @@ for (let i = 0; i < color.length; i++) {
 7th choice is Yellow .
 ```
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q15.html
+**Output URL:** http://localhost:8000/lab1/q15.html
 
 ---
 
@@ -504,7 +504,7 @@ for (let i = 0; i <= 15; i++) {
 15 is odd
 ```
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q16.html
+**Output URL:** http://localhost:8000/lab1/q16.html
 
 ---
 
@@ -542,7 +542,7 @@ function askFiveNumbers() {
 ```
 **Example:** Input `12, 45, 7, 89, 34` → alert `The largest number is 89`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q17.html
+**Output URL:** http://localhost:8000/lab1/q17.html
 
 ---
 
@@ -570,7 +570,7 @@ console.log(differenceInDays('2024-01-01', '2024-03-01'));   // 60
 ```
 **Output:** Difference = 60 days
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q18.html
+**Output URL:** http://localhost:8000/lab1/q18.html
 
 ---
 
@@ -613,7 +613,7 @@ function calculateAge(dobStr, asOfStr) {
 ```
 **Output:** Age = 26 years, 7 months, 9 days (for DOB 15 May 2000 on 24 Dec 2026)
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q19.html
+**Output URL:** http://localhost:8000/lab1/q19.html
 
 ---
 
@@ -646,7 +646,7 @@ console.log(timeDifferenceInDays('2026-01-01T10:00', '2026-01-11T15:00'));
 ```
 **Output:** Difference = 10.21 days (10 days 5 hours)
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q20.html
+**Output URL:** http://localhost:8000/lab1/q20.html
 
 ---
 
@@ -686,7 +686,7 @@ function getWeekendDate(baseDate) {
 ```
 **Output (on Thursday, 24 Dec 2026):** Weekend dates = Saturday, 26 Dec 2026 and Sunday, 27 Dec 2026; selected date is not a weekend.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q21.html
+**Output URL:** http://localhost:8000/lab1/q21.html
 
 ---
 
@@ -712,7 +712,7 @@ console.log(isBlank('Hello'));  // false
 ```
 **Output:** `""` → Blank; `"   "` → Blank; `"Hello"` → Not blank
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q22.html
+**Output URL:** http://localhost:8000/lab1/q22.html
 
 ---
 
@@ -746,7 +746,7 @@ console.log(removeCharacters('JavaScript Programming', 4, 'start'));  // Script 
 ```
 **Output:** `'JavaScript Programming'` → remove first 4 characters → `'Script Programming'`
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q23.html
+**Output URL:** http://localhost:8000/lab1/q23.html
 
 ---
 
@@ -795,7 +795,7 @@ Buddy, 4, Brown, 3, woof woof
 Buddy is a 3-year-old Brown Labrador with 4 legs.
 ```
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q24.html
+**Output URL:** http://localhost:8000/lab1/q24.html
 
 ---
 
@@ -856,7 +856,7 @@ Rupesh Karki has total income Rs. 57000, total expense Rs. 17500 and balance Rs.
 Balance: Rs. 39500
 ```
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q25.html
+**Output URL:** http://localhost:8000/lab1/q25.html
 
 ---
 
@@ -895,7 +895,7 @@ console.log(tenMostFrequentWords(document.getElementById('text').value));
 ```
 **Output:** Top word = `the` (9 occurrences), followed by `cat` (4), `dog` (4), `park` (4), `and` (2), `in` (2), then words with 1 occurrence. Top 10 shown in a table.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q26.html
+**Output URL:** http://localhost:8000/lab1/q26.html
 
 ---
 
@@ -977,7 +977,7 @@ paras.forEach((p, i) => {
 ```
 **Output:** Four styled paragraphs (1 & 3 green, 2 & 4 red) and an operation log for steps a–i.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q27.html
+**Output URL:** http://localhost:8000/lab1/q27.html
 
 ---
 
@@ -1056,7 +1056,7 @@ document.querySelectorAll('li').forEach(item => {
 ```
 **Output:** Styled challenges card with changing year color and date-time background; Done = green, Ongoing = yellow, Coming = red.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q28.html
+**Output URL:** http://localhost:8000/lab1/q28.html
 
 ---
 
@@ -1106,7 +1106,7 @@ for (let n = 0; n <= 100; n++) {
 ```
 **Output:** 101 colored number boxes; counts: 50 even (green), 26 odd (yellow), 25 prime (red).
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q29.html
+**Output URL:** http://localhost:8000/lab1/q29.html
 
 ---
 
@@ -1158,7 +1158,7 @@ for (let i = 0; i < countries.length; i += perRow) {
 ```
 **Output:** 9 rows × 6 columns = 54 cells; 50 countries and 4 empty cells in the last row.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q30.html
+**Output URL:** http://localhost:8000/lab1/q30.html
 
 ---
 
@@ -1207,7 +1207,7 @@ generateNumbers();   // default n = 30
 ```
 **Output for n = 30:** 30 colored boxes (prime red = 10, even green = 14, odd yellow = 6).
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q31.html
+**Output URL:** http://localhost:8000/lab1/q31.html
 
 ---
 
@@ -1252,7 +1252,7 @@ updateDisplay();
 ```
 **Output:** Displays 4; + → 5; − → 4; Reset → 4.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q32.html
+**Output URL:** http://localhost:8000/lab1/q32.html
 
 ---
 
@@ -1339,7 +1339,7 @@ document.querySelectorAll('.calc-key').forEach(button => {
 ```
 **Output example:** press `1 2 + 8 =` → display shows `20`; `C` clears to `0`.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q33.html
+**Output URL:** http://localhost:8000/lab1/q33.html
 
 ---
 
@@ -1408,7 +1408,7 @@ setInterval(updateClock, 1000);
 ```
 **Output:** Blue stage with white analog clock showing real time, updating every second.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q34.html
+**Output URL:** http://localhost:8000/lab1/q34.html
 
 ---
 
@@ -1454,7 +1454,7 @@ setInterval(updateDigitalClock, 1000);
 ```
 **Output:** Magenta/purple digital clock with heading “DIGITAL CLOCK” showing current time as HH : MM : SS.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q35.html
+**Output URL:** http://localhost:8000/lab1/q35.html
 
 ---
 
@@ -1523,7 +1523,7 @@ deleteAllCookies();
 ```
 **Output:** Table shows sample cookies `theme : dark`, `language : en`, `student : Rupesh`; read shows `theme = dark`; delete removes the selected cookie; delete all empties the table.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q36.html
+**Output URL:** http://localhost:8000/lab1/q36.html
 
 ---
 
@@ -1563,7 +1563,7 @@ tbody.addEventListener('click', function (event) {
 ```
 **Output:** Initially 3 rows; “Add New Row” adds cloned row 4 at the end; clicking trash icon removes that row from DOM.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q37.html
+**Output URL:** http://localhost:8000/lab1/q37.html
 
 ---
 
@@ -1617,7 +1617,7 @@ function changeTextColor() {
 ```
 **Output:** Paragraph changes background, visibility, font size (12pt → 14pt → 12pt etc.) and text color according to the button clicked.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q38.html
+**Output URL:** http://localhost:8000/lab1/q38.html
 
 ---
 
@@ -1697,10 +1697,10 @@ function validateForm(event) {
 ```
 **Output (valid sample):** Name `Rupesh Karki`, Username `rupesh_123`, Address `Kathmandu, Nepal`, Email `rupesh@example.com`, Phone `9812345678`, Password `Pass@1234`, Gender Male, Course BCA, Website `https://example.com` → green success message. Invalid sample shows 8 highlighted errors.
 
-**Output URL:** https://rupeshkarki1.github.io/ScriptingLanguageLab/lab1/q39.html
+**Output URL:** http://localhost:8000/lab1/q39.html
 
 ---
 
 ## Printing Outputs
 
-Open `docs/Lab1_Outputs.pdf` and print the pages for the lab file. Every output page includes a browser bar with the full GitHub Pages URL of that question. Individual PNG screenshots are in `docs/outputs/`.
+Open `docs/Lab1_Outputs.pdf` (landscape A4) and print the pages for the lab file. Every page is an actual full browser-window screenshot showing the output and address bar URL (`http://localhost:8000/lab1/qXX.html`). Individual PNG screenshots are in `docs/outputs/`.

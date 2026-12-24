@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Q39 · Form Validation · Lab 1</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 14px; }
+    .form-grid .full { grid-column: auto; }
+    .field label { font-size: 11.5px; margin-bottom: 2px; }
+    .field input, .field select { padding: 5px 8px; font-size: 13px; }
+    .error-msg { min-height: 12px; font-size: 11px; line-height: 1.25; }
+    .radio-row { padding: 5px 0 !important; gap: 12px; }
+    .alert { margin-top: 6px; }
+  </style>
 </head>
 <body>
   <header class="topbar">
