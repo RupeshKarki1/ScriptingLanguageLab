@@ -1,0 +1,5 @@
+Bachelor of Computer Application (BCA) is a four-year undergraduate degree program in computer applications and information technology. The program is divided into eight semesters and is designed to prepare students for careers in software development, web development, database administration, networking, system analysis, and IT management.
+
+The BCA curriculum covers core subjects such as Programming in C, Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems, Operating Systems, Computer Networks, Web Technology, Software Engineering, and Project Work. Students also study mathematics, English, economics, and management subjects to develop communication and analytical skills.
+
+BCA students gain practical knowledge through laboratory work, mini projects, and a final semester project. Graduates can work as software developers, web designers, database administrators, system analysts, quality assurance engineers, or continue their studies in computer science and information technology.
