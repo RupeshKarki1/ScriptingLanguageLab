@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q10 · Largest Number in an Array of n Integers · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .num-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 14px; }
+    .num-inputs label { font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 10</span>
+    <nav><a href="q09.html">← Prev</a><a href="q11.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 10</span>
+      <h1>Largest Number in an Array of n Integers</h1>
+      <p class="question">Write a JavaScript program that accept n number of integers into array and display the larger.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="count">Number of integers (n)</label>
+          <input type="number" id="count" min="1" max="12" value="6" step="1">
+        </div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac">
+          <div class="k">Largest Number</div>
+          <div class="v green" id="result">89</div>
+        </div>
+      </div>
+      <div id="inputs" class="num-inputs"></div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="buildInputs()">Rebuild n Inputs</button>
+        <button class="btn primary" onclick="findLargest()">Find Largest</button>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 10 · Largest Number in an Array</footer>
+
+  <script>
+    const sampleValues = [14, 27, 5, 89, 33, 61];
+
+    function buildInputs() {
+      const countInput = document.getElementById('count');
+      const n = Math.min(12, Math.max(1, parseInt(countInput.value, 10) || 1));
+      countInput.value = n;
+      const container = document.getElementById('inputs');
+      container.innerHTML = '';
+
+      for (let i = 0; i < n; i++) {
+        const wrap = document.createElement('div');
+        const label = document.createElement('label');
+        label.textContent = 'Number ' + (i + 1);
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.className = 'array-input';
+        input.step = '1';
+        input.value = i < sampleValues.length ? sampleValues[i] : 0;
+        input.addEventListener('input', findLargest);
+        wrap.appendChild(label);
+        wrap.appendChild(input);
+        container.appendChild(wrap);
+      }
+      findLargest();
+    }
+
+    function findLargest() {
+      const inputs = document.querySelectorAll('.array-input');
+      const numbers = [];
+      for (let i = 0; i < inputs.length; i++) {
+        const value = parseInt(inputs[i].value, 10);
+        if (!Number.isInteger(value)) {
+          document.getElementById('output').textContent = 'Please fill every array element with an integer.';
+          return;
+        }
+        numbers.push(value);
+      }
+
+      if (numbers.length === 0) return;
+
+      let largest = numbers[0];
+      for (let i = 1; i < numbers.length; i++) {
+        if (numbers[i] > largest) largest = numbers[i];
+      }
+
+      document.getElementById('result').textContent = largest;
+      document.getElementById('output').textContent =
+        'Array (n = ' + numbers.length + ') : [' + numbers.join(', ') + ']\n' +
+        'Largest number      : ' + largest;
+    }
+
+    document.getElementById('count').addEventListener('change', buildInputs);
+    buildInputs();
+  </script>
+</body>
+</html>

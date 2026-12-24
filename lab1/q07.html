@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q7 · Basic Calculator Operations · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 07</span>
+    <nav><a href="q06.html">← Prev</a><a href="q08.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 07</span>
+      <h1>Addition, Subtraction, Multiplication &amp; Division</h1>
+      <p class="question">Write a JavaScript program to calculate addition, subtraction, multiplication and division of two numbers (input from user).</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="a">First number (a)</label>
+          <input type="number" id="a" value="12" step="any">
+        </div>
+        <div class="field">
+          <label for="b">Second number (b)</label>
+          <input type="number" id="b" value="4" step="any">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="calculate()">Calculate</button>
+      </div>
+      <div class="grid-4" style="margin-top:16px">
+        <div class="stat"><div class="k">Addition (a + b)</div><div class="v brand mono" id="add">16</div></div>
+        <div class="stat"><div class="k">Subtraction (a − b)</div><div class="v brand mono" id="sub">8</div></div>
+        <div class="stat"><div class="k">Multiplication (a × b)</div><div class="v brand mono" id="mul">48</div></div>
+        <div class="stat"><div class="k">Division (a ÷ b)</div><div class="v brand mono" id="div">3</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 07 · Arithmetic Operations</footer>
+
+  <script>
+    function calculate() {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      const output = document.getElementById('output');
+
+      if (!Number.isFinite(a) || !Number.isFinite(b)) {
+        output.textContent = 'Please enter two valid numbers.';
+        return;
+      }
+
+      const sum = a + b;
+      const difference = a - b;
+      const product = a * b;
+      const quotient = b === 0 ? 'Cannot divide by zero' : a / b;
+
+      document.getElementById('add').textContent = sum;
+      document.getElementById('sub').textContent = difference;
+      document.getElementById('mul').textContent = product;
+      document.getElementById('div').textContent = quotient;
+
+      output.textContent =
+        'Addition       : ' + a + ' + ' + b + ' = ' + sum + '\n' +
+        'Subtraction    : ' + a + ' - ' + b + ' = ' + difference + '\n' +
+        'Multiplication : ' + a + ' * ' + b + ' = ' + product + '\n' +
+        'Division       : ' + a + ' / ' + b + ' = ' + quotient;
+    }
+
+    document.getElementById('a').addEventListener('input', calculate);
+    document.getElementById('b').addEventListener('input', calculate);
+    calculate();
+  </script>
+</body>
+</html>

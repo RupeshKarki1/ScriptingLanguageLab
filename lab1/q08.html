@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q8 · Larger and Smaller of Two Integers · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 08</span>
+    <nav><a href="q07.html">← Prev</a><a href="q09.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 08</span>
+      <h1>Larger and Smaller of Two Integers</h1>
+      <p class="question">Write a JavaScript program that accept two integers and display the larger and smaller.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="a">First integer</label>
+          <input type="number" id="a" value="12" step="1">
+        </div>
+        <div class="field">
+          <label for="b">Second integer</label>
+          <input type="number" id="b" value="7" step="1">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="compare()">Compare</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac"><div class="k">Larger Number</div><div class="v green" id="larger">12</div></div>
+        <div class="stat" style="background:#eff6ff;border-color:#bfdbfe"><div class="k">Smaller Number</div><div class="v brand" id="smaller">7</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 08 · Larger and Smaller of Two Integers</footer>
+
+  <script>
+    function compare() {
+      const a = parseInt(document.getElementById('a').value, 10);
+      const b = parseInt(document.getElementById('b').value, 10);
+      const output = document.getElementById('output');
+
+      if (!Number.isInteger(a) || !Number.isInteger(b)) {
+        output.textContent = 'Please enter two valid integers.';
+        return;
+      }
+
+      const larger = Math.max(a, b);
+      const smaller = Math.min(a, b);
+
+      document.getElementById('larger').textContent = larger;
+      document.getElementById('smaller').textContent = smaller;
+
+      if (a === b) {
+        output.textContent = 'Both numbers are equal (' + a + '). Larger = ' + larger + ', Smaller = ' + smaller;
+      } else {
+        output.textContent =
+          'Numbers        : ' + a + ' and ' + b + '\n' +
+          'Larger number  : ' + larger + '\n' +
+          'Smaller number : ' + smaller;
+      }
+    }
+
+    document.getElementById('a').addEventListener('input', compare);
+    document.getElementById('b').addEventListener('input', compare);
+    compare();
+  </script>
+</body>
+</html>

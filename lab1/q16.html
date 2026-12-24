@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q16 · Odd or Even from 0 to 15 · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 16</span>
+    <nav><a href="q15.html">← Prev</a><a href="q17.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 16</span>
+      <h1>Odd or Even from 0 to 15</h1>
+      <p class="question">Write a JavaScript for loop that will iterate from 0 to 15. For each iteration, it will check if the current number is odd or even, and display a message to the screen.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn primary" onclick="run()">Run For Loop</button>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 16 · Odd or Even from 0 to 15</footer>
+
+  <script>
+    function run() {
+      const lines = [];
+      for (let i = 0; i <= 15; i++) {
+        if (i % 2 === 0) {
+          lines.push(i + ' is even');
+        } else {
+          lines.push(i + ' is odd');
+        }
+      }
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q23 · Remove Specified Characters from a String · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 23</span>
+    <nav><a href="q22.html">← Prev</a><a href="q24.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 23</span>
+      <h1>Remove Specified Characters from a String</h1>
+      <p class="question">Write a JavaScript function to remove specified number of characters from a string.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="str">Original string</label>
+          <input type="text" id="str" value="JavaScript Programming">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="count">Number of characters</label>
+            <input type="number" id="count" min="0" value="4">
+          </div>
+          <div class="field">
+            <label for="position">Remove from</label>
+            <select id="position">
+              <option value="start">Start of string</option>
+              <option value="end">End of string</option>
+              <option value="index">Specific index</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="field" id="indexField" style="margin-top:12px;max-width:260px;display:none">
+        <label for="startIndex">Starting index (0-based)</label>
+        <input type="number" id="startIndex" min="0" value="4">
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Remove Characters</button>
+        <button class="btn ghost" onclick="setSample()">Reset Sample</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat"><div class="k">Original String</div><div class="v mono" style="font-size:18px" id="origOut">JavaScript Programming</div></div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac"><div class="k">Result String</div><div class="v green mono" style="font-size:18px" id="result">Script Programming</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 23 · Remove Specified Characters from a String</footer>
+
+  <script>
+    function removeCharacters(str, count, position, startIndex) {
+      if (count <= 0) return str;
+      if (position === 'end') {
+        return str.slice(0, Math.max(0, str.length - count));
+      }
+      if (position === 'index') {
+        const start = Math.max(0, startIndex || 0);
+        return str.slice(0, start) + str.slice(start + count);
+      }
+      return str.slice(count);
+    }
+
+    function run() {
+      const str = document.getElementById('str').value;
+      const count = Math.max(0, parseInt(document.getElementById('count').value, 10) || 0);
+      const position = document.getElementById('position').value;
+      const startIndex = parseInt(document.getElementById('startIndex').value, 10) || 0;
+      const result = removeCharacters(str, count, position, startIndex);
+
+      document.getElementById('origOut').textContent = str;
+      document.getElementById('result').textContent = result;
+
+      let how = '';
+      if (position === 'start') how = 'first ' + count + ' character(s) removed';
+      else if (position === 'end') how = 'last ' + count + ' character(s) removed';
+      else how = count + ' character(s) removed at index ' + startIndex;
+
+      document.getElementById('output').textContent =
+        'Original string : "' + str + '"\n' +
+        'Operation       : ' + how + '\n' +
+        'Result string   : "' + result + '"';
+    }
+
+    function setSample() {
+      document.getElementById('str').value = 'JavaScript Programming';
+      document.getElementById('count').value = 4;
+      document.getElementById('position').value = 'start';
+      document.getElementById('startIndex').value = 4;
+      document.getElementById('indexField').style.display = 'none';
+      run();
+    }
+
+    function toggleIndexField() {
+      const position = document.getElementById('position').value;
+      document.getElementById('indexField').style.display = position === 'index' ? 'grid' : 'none';
+    }
+
+    ['str', 'count', 'startIndex'].forEach(function (id) {
+      document.getElementById(id).addEventListener('input', run);
+    });
+    document.getElementById('position').addEventListener('change', function () {
+      toggleIndexField();
+      run();
+    });
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q22 · Check Whether a String Is Blank · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 22</span>
+    <nav><a href="q21.html">← Prev</a><a href="q23.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 22</span>
+      <h1>Check Whether a String Is Blank</h1>
+      <p class="question">Write a JavaScript function to check whether a string is blank or not.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="str">Enter a string (try typing spaces only)</label>
+          <input type="text" id="str" value="Hello World">
+        </div>
+        <div class="stat">
+          <div class="k">Result</div>
+          <div class="v brand" id="result">Not blank</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Check String</button>
+        <button class="btn ghost" onclick="setSample('   ')">Spaces only</button>
+        <button class="btn ghost" onclick="setSample('')">Empty string</button>
+      </div>
+      <div class="output">
+        <h3>Examples</h3>
+        <table class="data">
+          <thead><tr><th>Input</th><th>isBlank(input)</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">""</td><td><span class="badge ok">true</span></td><td>Blank (empty string)</td></tr>
+            <tr><td class="mono">"   "</td><td><span class="badge ok">true</span></td><td>Blank (only spaces)</td></tr>
+            <tr><td class="mono">"Hello"</td><td><span class="badge bad">false</span></td><td>Not blank</td></tr>
+            <tr><td class="mono">"  JS  "</td><td><span class="badge bad">false</span></td><td>Not blank (has letters)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 22 · Check Whether a String Is Blank</footer>
+
+  <script>
+    function isBlank(str) {
+      return !str || str.trim().length === 0;
+    }
+
+    function run() {
+      const value = document.getElementById('str').value;
+      const blank = isBlank(value);
+      const result = document.getElementById('result');
+      result.textContent = blank ? 'Blank' : 'Not blank';
+      result.style.color = blank ? '#b45309' : '#15803d';
+    }
+
+    function setSample(text) {
+      document.getElementById('str').value = text;
+      run();
+    }
+
+    document.getElementById('str').addEventListener('input', run);
+    run();
+  </script>
+</body>
+</html>

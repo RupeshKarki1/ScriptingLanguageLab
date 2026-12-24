@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q26 · Ten Most Frequent Words · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 26</span>
+    <nav><a href="q25.html">← Prev</a><a href="q27.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 26</span>
+      <h1>Ten Most Frequent Words</h1>
+      <p class="question">Write a function called <span class="mono">tenMostFrequentWords</span> which get the ten most frequent word from a string taking user input from user?</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="field">
+        <label for="text">Enter a paragraph</label>
+        <textarea id="text">The cat and the dog played in the park while the cat chased the dog around the park and the dog ran after the cat in the park.</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Find Top 10 Words</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat"><div class="k">Total Words</div><div class="v brand" style="font-size:24px" id="totalWords">0</div></div>
+        <div class="stat"><div class="k">Unique Words</div><div class="v brand" style="font-size:24px" id="uniqueWords">0</div></div>
+      </div>
+      <div class="output">
+        <h3>Top 10 Most Frequent Words</h3>
+        <table class="data">
+          <thead><tr><th>Rank</th><th>Word</th><th>Occurrences</th></tr></thead>
+          <tbody id="wordTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 26 · Ten Most Frequent Words</footer>
+
+  <script>
+    function tenMostFrequentWords(text) {
+      const words = text.toLowerCase().match(/[a-z0-9']+/g) || [];
+      const frequency = {};
+
+      words.forEach(function (word) {
+        frequency[word] = (frequency[word] || 0) + 1;
+      });
+
+      const sorted = Object.keys(frequency).map(function (word) {
+        return { word: word, count: frequency[word] };
+      }).sort(function (a, b) {
+        return b.count - a.count || a.word.localeCompare(b.word);
+      });
+
+      return {
+        totalWords: words.length,
+        uniqueWords: sorted.length,
+        topTen: sorted.slice(0, 10)
+      };
+    }
+
+    function run() {
+      const text = document.getElementById('text').value;
+      const result = tenMostFrequentWords(text);
+      document.getElementById('totalWords').textContent = result.totalWords;
+      document.getElementById('uniqueWords').textContent = result.uniqueWords;
+
+      const tbody = document.getElementById('wordTable');
+      tbody.innerHTML = '';
+      if (result.topTen.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 3;
+        td.textContent = 'Please enter some words.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      result.topTen.forEach(function (item, index) {
+        const tr = document.createElement('tr');
+        const rank = document.createElement('td');
+        const word = document.createElement('td');
+        const count = document.createElement('td');
+        rank.textContent = index + 1;
+        word.textContent = item.word;
+        word.className = 'mono';
+        word.style.fontWeight = '700';
+        count.innerHTML = '<span class="badge info">' + item.count + '</span>';
+        tr.appendChild(rank);
+        tr.appendChild(word);
+        tr.appendChild(count);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('text').addEventListener('input', run);
+    run();
+  </script>
+</body>
+</html>

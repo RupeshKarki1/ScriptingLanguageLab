@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q13 · Join All Array Elements into a String · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 13</span>
+    <nav><a href="q12.html">← Prev</a><a href="q14.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 13</span>
+      <h1>Join All Array Elements into a String</h1>
+      <p class="question">Write a simple JavaScript program to join all elements of the following array into a string.<br>
+      <strong>Sample array:</strong> <span class="mono">myColor = ["Red", "Green", "White", "Black"]</span></p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="field">
+        <label for="arr">Array elements (comma separated)</label>
+        <input type="text" id="arr" value="Red, Green, White, Black">
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Join Elements</button>
+        <button class="btn ghost" onclick="setSample()">Reset Sample Array</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat"><div class="k">join(",")</div><div class="v brand" style="font-size:20px" id="commaOut">Red,Green,White,Black</div></div>
+        <div class="stat"><div class="k">join("+")</div><div class="v brand" style="font-size:20px" id="plusOut">Red+Green+White+Black</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 13 · Join All Array Elements into a String</footer>
+
+  <script>
+    const myColor = ['Red', 'Green', 'White', 'Black'];
+
+    function joinArray(arr, separator) {
+      return arr.join(separator);
+    }
+
+    function run() {
+      const raw = document.getElementById('arr').value;
+      const colors = raw.split(',').map(function (item) { return item.trim(); }).filter(Boolean);
+      const byComma = joinArray(colors, ',');
+      const byPlus = joinArray(colors, '+');
+      const byDash = joinArray(colors, '-');
+
+      document.getElementById('commaOut').textContent = byComma;
+      document.getElementById('plusOut').textContent = byPlus;
+      document.getElementById('output').textContent =
+        'Array      : ' + JSON.stringify(colors) + '\n' +
+        'join(",")  : ' + byComma + '\n' +
+        'join("+")  : ' + byPlus + '\n' +
+        'join("-")  : ' + byDash;
+    }
+
+    function setSample() {
+      document.getElementById('arr').value = myColor.join(', ');
+      run();
+    }
+
+    document.getElementById('arr').addEventListener('input', run);
+    run();
+  </script>
+</body>
+</html>

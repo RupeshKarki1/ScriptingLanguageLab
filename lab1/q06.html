@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q6 · Days Left Until Next Christmas · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 06</span>
+    <nav><a href="q05.html">← Prev</a><a href="q07.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 06</span>
+      <h1>Days Left Until Next Christmas</h1>
+      <p class="question">Write a JavaScript program to calculate number of days left until next Christmas.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-3">
+        <div class="stat"><div class="k">Today</div><div class="v mono" style="font-size:17px" id="today">—</div></div>
+        <div class="stat"><div class="k">Next Christmas</div><div class="v mono" style="font-size:17px" id="christmas">—</div></div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac"><div class="k">Days Left</div><div class="v green" id="daysLeft">—</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="calculateDays()">Recalculate</button>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 06 · Days Left Until Next Christmas</footer>
+
+  <script>
+    function daysUntilChristmas() {
+      const today = new Date();
+      const year = today.getFullYear();
+      let christmas = new Date(year, 11, 25);
+
+      if (today.getMonth() === 11 && today.getDate() > 25) {
+        christmas = new Date(year + 1, 11, 25);
+      }
+
+      const oneDay = 1000 * 60 * 60 * 24;
+      const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const daysLeft = Math.ceil((christmas - start) / oneDay);
+      return { today: start, christmas: christmas, daysLeft: daysLeft };
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString('en-US', {
+        weekday: 'short', year: 'numeric', month: 'short', day: '2-digit'
+      });
+    }
+
+    function calculateDays() {
+      const result = daysUntilChristmas();
+      document.getElementById('today').textContent = formatDate(result.today);
+      document.getElementById('christmas').textContent = formatDate(result.christmas);
+      document.getElementById('daysLeft').textContent = result.daysLeft + (result.daysLeft === 1 ? ' day' : ' days');
+      document.getElementById('output').textContent =
+        'Today          : ' + formatDate(result.today) + '\n' +
+        'Next Christmas : ' + formatDate(result.christmas) + '\n' +
+        'Days left      : ' + result.daysLeft + (result.daysLeft === 1 ? ' day' : ' days') + ' until next Christmas.';
+    }
+
+    calculateDays();
+  </script>
+</body>
+</html>

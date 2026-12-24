@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q5 · Current Date in Different Formats · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 05</span>
+    <nav><a href="q04.html">← Prev</a><a href="q06.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 05</span>
+      <h1>Current Date in Different Formats</h1>
+      <p class="question">Write a JavaScript program to get the current date.<br>
+      <strong>Expected Output:</strong> mm-dd-yyyy, mm/dd/yyyy or dd-mm-yyyy, dd/mm/yyyy, yyyy month date day</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2" id="dateGrid">
+        <div class="stat"><div class="k">mm-dd-yyyy</div><div class="v mono" id="f1">—</div></div>
+        <div class="stat"><div class="k">mm/dd/yyyy</div><div class="v mono" id="f2">—</div></div>
+        <div class="stat"><div class="k">dd-mm-yyyy</div><div class="v mono" id="f3">—</div></div>
+        <div class="stat"><div class="k">dd/mm/yyyy</div><div class="v mono" id="f4">—</div></div>
+        <div class="stat" style="grid-column:1/-1;"><div class="k">yyyy month date day</div><div class="v brand" id="f5">—</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="showCurrentDate()">Refresh Current Date</button>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="consoleOut"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 05 · Current Date in Different Formats</footer>
+
+  <script>
+    const months = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function showCurrentDate() {
+      const today = new Date();
+      const dd = pad2(today.getDate());
+      const mm = pad2(today.getMonth() + 1);
+      const yyyy = today.getFullYear();
+
+      const formats = {
+        f1: mm + '-' + dd + '-' + yyyy,
+        f2: mm + '/' + dd + '/' + yyyy,
+        f3: dd + '-' + mm + '-' + yyyy,
+        f4: dd + '/' + mm + '/' + yyyy,
+        f5: yyyy + ' ' + months[today.getMonth()] + ' ' + dd + ' ' + days[today.getDay()]
+      };
+
+      Object.keys(formats).forEach(function (id) {
+        document.getElementById(id).textContent = formats[id];
+      });
+
+      document.getElementById('consoleOut').textContent = [
+        'mm-dd-yyyy        : ' + formats.f1,
+        'mm/dd/yyyy        : ' + formats.f2,
+        'dd-mm-yyyy        : ' + formats.f3,
+        'dd/mm/yyyy        : ' + formats.f4,
+        'yyyy month date day : ' + formats.f5
+      ].join('\n');
+    }
+
+    showCurrentDate();
+  </script>
+</body>
+</html>

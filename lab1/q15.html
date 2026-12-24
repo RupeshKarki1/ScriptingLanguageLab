@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q15 · Display Colors with Ordinal Numbers · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 15</span>
+    <nav><a href="q14.html">← Prev</a><a href="q16.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 15</span>
+      <h1>Display Colors with Ordinal Numbers</h1>
+      <p class="question">Write a JavaScript program to display the colors in the following way:<br>
+      <strong>Sample array:</strong> <span class="mono">color = ["Blue ", "Green", "Red", "Orange", "Violet", "Indigo", "Yellow "]</span>; <span class="mono">o = ["th","st","nd","rd"]</span><br>
+      <strong>Output:</strong> "1st choice is Blue ." "2nd choice is Green." "3rd choice is Red." …</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn primary" onclick="run()">Display Colors</button>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 15 · Display Colors with Ordinal Numbers</footer>
+
+  <script>
+    const color = ['Blue ', 'Green', 'Red', 'Orange', 'Violet', 'Indigo', 'Yellow '];
+    const o = ['th', 'st', 'nd', 'rd'];
+
+    function ordinalSuffix(n) {
+      const v = n % 100;
+      return n + (o[(v - 20) % 10] || o[v] || o[0]);
+    }
+
+    function run() {
+      const lines = [];
+      for (let i = 0; i < color.length; i++) {
+        const position = i + 1;
+        const line = ordinalSuffix(position) + ' choice is ' + color[i] + '.';
+        lines.push(line);
+      }
+      document.getElementById('output').textContent = lines.join('\n');
+    }
+
+    run();
+  </script>
+</body>
+</html>

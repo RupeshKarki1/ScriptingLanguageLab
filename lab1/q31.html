@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q31 · Numbers 1 to n with Even, Odd &amp; Prime Colors · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 31</span>
+    <nav><a href="q30.html">← Prev</a><a href="q32.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 31</span>
+      <h1>Numbers 1 to n with Even, Odd &amp; Prime Colors</h1>
+      <p class="question">Write JavaScript program that generate numbers from 1 to user input number and marking evens, odds and prime numbers with three different colors.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="n">Enter a number (n)</label>
+          <input type="number" id="n" min="1" max="500" value="30">
+        </div>
+        <div class="field" style="align-content:end">
+          <button class="btn primary" onclick="generateNumbers()" style="width:100%">Generate Numbers</button>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:16px">
+        <span><i class="dot" style="background:#4ade80"></i>Even <b id="evenCount">0</b></span>
+        <span><i class="dot" style="background:#facc15"></i>Odd <b id="oddCount">0</b></span>
+        <span><i class="dot" style="background:#ef4444"></i>Prime <b id="primeCount">0</b></span>
+      </div>
+      <div id="container" class="num-grid"></div>
+      <div class="note">Prime numbers are highlighted in red first (priority), so 2 is red even though it is even. Other even numbers are green and odd composite numbers are yellow.</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 31 · Numbers 1 to n</footer>
+
+  <script>
+    function isPrime(num) {
+      if (num < 2) return false;
+      for (let i = 2; i * i <= num; i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    function generateNumbers() {
+      const nInput = document.getElementById('n');
+      let n = parseInt(nInput.value, 10);
+      if (!Number.isInteger(n) || n < 1) {
+        alert('Please enter a positive integer.');
+        return;
+      }
+      n = Math.min(n, 500);
+      nInput.value = n;
+
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+      const counts = { even: 0, odd: 0, prime: 0 };
+
+      for (let num = 1; num <= n; num++) {
+        let type;
+        if (isPrime(num)) {
+          type = 'prime';
+        } else if (num % 2 === 0) {
+          type = 'even';
+        } else {
+          type = 'odd';
+        }
+        counts[type]++;
+
+        const box = document.createElement('div');
+        box.className = 'num-box ' + type;
+        box.textContent = num;
+        box.title = num + ' is ' + type;
+        container.appendChild(box);
+      }
+
+      document.getElementById('evenCount').textContent = counts.even;
+      document.getElementById('oddCount').textContent = counts.odd;
+      document.getElementById('primeCount').textContent = counts.prime;
+    }
+
+    document.getElementById('n').addEventListener('input', generateNumbers);
+    generateNumbers();
+  </script>
+</body>
+</html>

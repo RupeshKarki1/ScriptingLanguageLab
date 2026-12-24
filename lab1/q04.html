@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4 · Uppercase First Letter of Each Word · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 04</span>
+    <nav><a href="q03.html">← Prev</a><a href="q05.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 04</span>
+      <h1>Uppercase First Letter of Each Word</h1>
+      <p class="question">Write a JavaScript function that accepts a string as a parameter and converts the first letter of each word of the string in upper case.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="str">Enter a sentence</label>
+          <input type="text" id="str" value="hello world from javascript">
+        </div>
+        <div class="stat">
+          <div class="k">Converted String</div>
+          <div class="v brand" id="result">Hello World From Javascript</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Convert</button>
+        <button class="btn ghost" onclick="trySample('scripting language lab')">Try sample</button>
+      </div>
+      <div class="output">
+        <h3>Output</h3>
+        <pre id="detail"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 04 · Uppercase First Letter of Each Word</footer>
+
+  <script>
+    function upperFirstLetter(str) {
+      return str.split(' ').map(function (word) {
+        return word ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+      }).join(' ');
+    }
+
+    function run(value) {
+      const input = document.getElementById('str');
+      if (value !== undefined) input.value = value;
+      const text = input.value;
+      const converted = upperFirstLetter(text);
+      document.getElementById('result').textContent = converted;
+      document.getElementById('detail').textContent =
+        "upperFirstLetter('" + text + "')\n  →  '" + converted + "'";
+    }
+
+    document.getElementById('str').addEventListener('input', () => run());
+    run();
+  </script>
+</body>
+</html>

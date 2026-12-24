@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q34 · Analog Clock · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .clock-stage {
+      background: #29b6e8;
+      border-radius: 14px;
+      padding: 26px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+    .clock {
+      position: relative;
+      width: 292px;
+      height: 292px;
+      background: #ffffff;
+      border: 11px solid #1f2937;
+      border-radius: 50%;
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.18), inset 0 0 0 4px #e5e7eb;
+    }
+    .number {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px;
+      display: grid;
+      place-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1;
+      user-select: none;
+    }
+    .tick {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2px;
+      height: 7px;
+      margin-left: -1px;
+      background: #94a3b8;
+      transform-origin: 50% 0;
+      border-radius: 2px;
+    }
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 999px;
+      transform: translateX(-50%) rotate(0deg);
+    }
+    .hand.hour { width: 7px; height: 76px; background: #111827; z-index: 3; }
+    .hand.minute { width: 5px; height: 106px; background: #111827; z-index: 4; }
+    .hand.second { width: 2px; height: 120px; background: #dc2626; z-index: 5; }
+    .center-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 15px;
+      height: 15px;
+      margin: -7.5px;
+      border-radius: 50%;
+      background: #dc2626;
+      border: 2px solid #111827;
+      z-index: 6;
+    }
+    .clock-caption {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.25);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 34</span>
+    <nav><a href="q33.html">← Prev</a><a href="q35.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 34</span>
+      <h1>Analog Clock</h1>
+      <p class="question">Create analog clock using HTML, CSS and JavaScript.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="clock-stage">
+        <div class="clock" id="clock" aria-label="Analog clock">
+          <div class="hand hour" id="hourHand"></div>
+          <div class="hand minute" id="minuteHand"></div>
+          <div class="hand second" id="secondHand"></div>
+          <div class="center-dot"></div>
+        </div>
+        <div class="clock-caption" id="caption">Current time: --:--:--</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 34 · Analog Clock</footer>
+
+  <script>
+    const clock = document.getElementById('clock');
+
+    // Add minute ticks
+    for (let i = 0; i < 60; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'tick';
+      const angle = i * 6;
+      const radius = 136;
+      tick.style.transform = 'rotate(' + angle + 'deg) translateY(-' + radius + 'px)';
+      if (i % 5 === 0) {
+        tick.style.height = '11px';
+        tick.style.width = '3px';
+        tick.style.marginLeft = '-1.5px';
+        tick.style.background = '#334155';
+      }
+      clock.appendChild(tick);
+    }
+
+    // Add numbers 1–12
+    for (let n = 1; n <= 12; n++) {
+      const number = document.createElement('span');
+      number.className = 'number';
+      number.textContent = n;
+      const angle = n * 30;
+      number.style.transform = 'rotate(' + angle + 'deg) translateY(-107px) rotate(-' + angle + 'deg)';
+      clock.appendChild(number);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const seconds = now.getSeconds();
+      const minutes = now.getMinutes() + seconds / 60;
+      const hours = (now.getHours() % 12) + minutes / 60;
+
+      const secondDeg = seconds * 6;
+      const minuteDeg = minutes * 6;
+      const hourDeg = hours * 30;
+
+      document.getElementById('hourHand').style.transform = 'translateX(-50%) rotate(' + hourDeg + 'deg)';
+      document.getElementById('minuteHand').style.transform = 'translateX(-50%) rotate(' + minuteDeg + 'deg)';
+      document.getElementById('secondHand').style.transform = 'translateX(-50%) rotate(' + secondDeg + 'deg)';
+
+      const pad = function (value) { return String(value).padStart(2, '0'); };
+      document.getElementById('caption').textContent =
+        'Current time: ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

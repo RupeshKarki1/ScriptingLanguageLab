@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q37 · Clone and Remove Table Rows · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #b91c1c;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s;
+    }
+    .icon-btn:hover { background: #fee2e2; }
+    .icon-btn:active { transform: scale(0.94); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 37</span>
+    <nav><a href="q36.html">← Prev</a><a href="q38.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 37</span>
+      <h1>Clone and Remove Table Rows</h1>
+      <p class="question">Write JavaScript program to clone element and remove element from table.<br>
+      <strong>a.</strong> If user click on add new button new row must be added as a last row &nbsp;
+      <strong>b.</strong> If user click on trash icon, remove related row from DOM</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn primary" id="addRowBtn" onclick="addNewRow()">＋ Add New Row</button>
+        <button class="btn ghost" onclick="resetTable()">Reset Table</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="memberTable">
+          <thead>
+            <tr>
+              <th style="width:64px">#</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th style="width:90px">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="output">
+        <h3>Operation Log</h3>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 37 · Clone and Remove Table Rows</footer>
+
+  <script>
+    const trashIcon = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+    const initialRows = [
+      { name: 'Rupesh Karki', role: 'BCA Student' },
+      { name: 'Sita Sharma', role: 'BCA Student' },
+      { name: 'Ram Thapa', role: 'BCA Student' }
+    ];
+    const templateRow = document.createElement('tr');
+
+    function createRow(index, name, role) {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="row-index">' + index + '</td>' +
+        '<td class="row-name">' + name + '</td>' +
+        '<td class="row-role">' + role + '</td>' +
+        '<td><button class="icon-btn trash" type="button" title="Remove row" aria-label="Remove row">' + trashIcon + '</button></td>';
+      return tr;
+    }
+
+    function addLog(message) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = message;
+      const log = document.getElementById('log');
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renumberRows() {
+      const rows = document.querySelectorAll('#tableBody tr');
+      rows.forEach(function (row, i) {
+        row.querySelector('.row-index').textContent = i + 1;
+      });
+    }
+
+    function resetTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      initialRows.forEach(function (item, i) {
+        tbody.appendChild(createRow(i + 1, item.name, item.role));
+      });
+      templateRow.innerHTML =
+        '<td class="row-index">1</td><td class="row-name">New Person</td><td class="row-role">New Role</td>' +
+        '<td><button class="icon-btn trash" type="button" title="Remove row" aria-label="Remove row">' + trashIcon + '</button></td>';
+      document.getElementById('log').innerHTML = '';
+      addLog('Table loaded with ' + initialRows.length + ' rows.');
+    }
+
+    function addNewRow() {
+      const tbody = document.getElementById('tableBody');
+      const original = tbody.lastElementChild || templateRow;
+      const clone = original.cloneNode(true); // clone the row element
+      const newIndex = tbody.children.length + 1;
+      clone.querySelector('.row-index').textContent = newIndex;
+      clone.querySelector('.row-name').textContent = 'New Person ' + newIndex;
+      clone.querySelector('.row-role').textContent = 'New Role ' + newIndex;
+      tbody.appendChild(clone);
+      addLog('addNewRow(): cloned last row using cloneNode(true) → row ' + newIndex + ' added as the last row.');
+    }
+
+    document.getElementById('tableBody').addEventListener('click', function (event) {
+      const trashButton = event.target.closest('.trash');
+      if (!trashButton) return;
+      const row = trashButton.closest('tr');
+      const name = row.querySelector('.row-name').textContent;
+      row.remove();
+      renumberRows();
+      addLog('trash clicked: row "' + name + '" removed from DOM. Remaining rows: ' + document.querySelectorAll('#tableBody tr').length + '.');
+    });
+
+    resetTable();
+  </script>
+</body>
+</html>

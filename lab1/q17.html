@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q17 · Largest of Five Numbers · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 17</span>
+    <nav><a href="q16.html">← Prev</a><a href="q18.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 17</span>
+      <h1>Largest of Five Numbers</h1>
+      <p class="question">Write a JavaScript conditional statement to find the largest of five numbers. Display an alert box to show the result taking input using prompt.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <p class="muted" style="margin-top:0">Click the button below. Five <span class="mono">prompt()</span> boxes ask for numbers, then an <span class="mono">alert()</span> box shows the largest number.</p>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn primary" onclick="askFiveNumbers()">Enter 5 Numbers (prompt + alert)</button>
+        <button class="btn ghost" onclick="showExample()">Show Example</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat">
+          <div class="k">Five Numbers</div>
+          <div class="v mono" style="font-size:19px" id="numbers">12, 45, 7, 89, 34</div>
+        </div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac">
+          <div class="k">Largest Number</div>
+          <div class="v green" id="result">89</div>
+        </div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 17 · Largest of Five Numbers</footer>
+
+  <script>
+    function findLargest(a, b, c, d, e) {
+      let largest = a;
+      if (b > largest) largest = b;
+      if (c > largest) largest = c;
+      if (d > largest) largest = d;
+      if (e > largest) largest = e;
+      return largest;
+    }
+
+    function displayResult(numbers, largest) {
+      document.getElementById('numbers').textContent = numbers.join(', ');
+      document.getElementById('result').textContent = largest;
+      document.getElementById('output').textContent =
+        'Numbers : ' + numbers.join(', ') + '\n' +
+        'Largest : ' + largest;
+    }
+
+    function askFiveNumbers() {
+      const numbers = [];
+      for (let i = 0; i < 5; i++) {
+        const value = parseFloat(prompt('Enter number ' + (i + 1) + ' of 5:'));
+        if (!Number.isFinite(value)) {
+          alert('Invalid input. Please enter a valid number.');
+          return;
+        }
+        numbers.push(value);
+      }
+      const largest = findLargest(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]);
+      displayResult(numbers, largest);
+      alert('The largest number is ' + largest);
+    }
+
+    function showExample() {
+      const numbers = [12, 45, 7, 89, 34];
+      displayResult(numbers, findLargest(numbers[0], numbers[1], numbers[2], numbers[3], numbers[4]));
+    }
+
+    showExample();
+  </script>
+</body>
+</html>

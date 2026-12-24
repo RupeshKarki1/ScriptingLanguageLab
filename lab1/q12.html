@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q12 · Check Whether Input Is an Array · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 12</span>
+    <nav><a href="q11.html">← Prev</a><a href="q13.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 12</span>
+      <h1>Check Whether Input Is an Array</h1>
+      <p class="question">Write a JavaScript function to check whether an <span class="mono">input</span> is an array or not.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="input">Test value (JSON format, e.g. [1, 2, 3])</label>
+          <input type="text" id="input" value="[10, 20, 30]">
+        </div>
+        <div class="field">
+          <label>Result</label>
+          <div class="stat" style="padding:10px 14px"><div class="v brand" id="result">true</div></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="testInput()">Check Input</button>
+        <button class="btn ghost" onclick="setSample('[1, 2, 3]')">Array sample</button>
+        <button class="btn ghost" onclick="setSample('&quot;hello&quot;')">String sample</button>
+      </div>
+      <div class="output">
+        <h3>Examples</h3>
+        <table class="data">
+          <thead><tr><th>Input value</th><th>Type</th><th>Array.isArray(input)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">[1, 2, 3]</td><td>Array</td><td><span class="badge ok">true</span></td></tr>
+            <tr><td class="mono">[]</td><td>Array (empty)</td><td><span class="badge ok">true</span></td></tr>
+            <tr><td class="mono">"hello"</td><td>String</td><td><span class="badge bad">false</span></td></tr>
+            <tr><td class="mono">42</td><td>Number</td><td><span class="badge bad">false</span></td></tr>
+            <tr><td class="mono">{ name: "dog" }</td><td>Object</td><td><span class="badge bad">false</span></td></tr>
+            <tr><td class="mono">null</td><td>Null</td><td><span class="badge bad">false</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 12 · Check Whether Input Is an Array</footer>
+
+  <script>
+    function checkArray(input) {
+      return Array.isArray(input);
+    }
+
+    function testInput() {
+      const raw = document.getElementById('input').value.trim();
+      let value;
+      try {
+        value = JSON.parse(raw);
+      } catch (err) {
+        value = raw; // not valid JSON, so treat it as a plain string
+      }
+      const isArray = checkArray(value);
+      const result = document.getElementById('result');
+      result.textContent = String(isArray);
+      result.style.color = isArray ? '#15803d' : '#b91c1c';
+    }
+
+    function setSample(text) {
+      document.getElementById('input').value = text;
+      testInput();
+    }
+
+    document.getElementById('input').addEventListener('input', testInput);
+    testInput();
+  </script>
+</body>
+</html>

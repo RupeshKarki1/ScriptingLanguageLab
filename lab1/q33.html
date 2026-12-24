@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q33 · Calculator · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calculator {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 9px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .calc-display {
+      grid-column: span 3;
+      height: 52px;
+      border: 1px solid #64748b;
+      background: #ffffff;
+      color: #111827;
+      font-family: "Courier New", monospace;
+      font-size: 23px;
+      text-align: center;
+      padding: 0 10px;
+      border-radius: 2px;
+      outline: none;
+    }
+    .calc-key {
+      height: 48px;
+      border: 1px solid #0b6623;
+      border-radius: 2px;
+      background: #0b7a0b;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s, transform 0.06s;
+    }
+    .calc-key:hover { background: #096409; }
+    .calc-key:active { transform: translateY(1px); }
+    .calc-key.clear { background: #0b8f2f; border-color: #0b6623; }
+    .calc-key.op { background: #0b7a0b; }
+    .calc-note {
+      max-width: 430px;
+      margin: 14px auto 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 33</span>
+    <nav><a href="q32.html">← Prev</a><a href="q34.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 33</span>
+      <h1>Calculator</h1>
+      <p class="question">Write JavaScript program to create following calculator and calculate result accordingly. <span class="muted">(Green keys 0–9, ., +, −, ×, ÷, C and = with a display at the top.)</span></p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="calculator">
+        <div class="calc-grid">
+          <input type="text" id="display" class="calc-display" value="0" readonly aria-label="Calculator display">
+          <button class="calc-key clear" data-key="C">C</button>
+
+          <button class="calc-key" data-key="1">1</button>
+          <button class="calc-key" data-key="2">2</button>
+          <button class="calc-key" data-key="3">3</button>
+          <button class="calc-key op" data-key="/">/</button>
+
+          <button class="calc-key" data-key="4">4</button>
+          <button class="calc-key" data-key="5">5</button>
+          <button class="calc-key" data-key="6">6</button>
+          <button class="calc-key op" data-key="*">*</button>
+
+          <button class="calc-key" data-key="7">7</button>
+          <button class="calc-key" data-key="8">8</button>
+          <button class="calc-key" data-key="9">9</button>
+          <button class="calc-key op" data-key="-">-</button>
+
+          <button class="calc-key" data-key="0">0</button>
+          <button class="calc-key" data-key=".">.</button>
+          <button class="calc-key" data-key="=">=</button>
+          <button class="calc-key op" data-key="+">+</button>
+        </div>
+      </div>
+      <div class="calc-note" id="calcNote">Example: press 1 2 + 8 = to display 20. Press C to clear.</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 33 · Calculator</footer>
+
+  <script>
+    const display = document.getElementById('display');
+    const operators = ['+', '-', '*', '/'];
+    let expression = '0';
+    let justEvaluated = false;
+
+    function render() {
+      display.value = expression;
+    }
+
+    function pressKey(key) {
+      if (key === 'C') {
+        expression = '0';
+        justEvaluated = false;
+        render();
+        return;
+      }
+
+      if (key === '=') {
+        evaluate();
+        return;
+      }
+
+      if (operators.includes(key)) {
+        if (expression === 'Error' || expression === 'Cannot divide by 0') {
+          expression = '0';
+        }
+        if (justEvaluated) justEvaluated = false;
+        if (operators.includes(expression.slice(-1))) {
+          expression = expression.slice(0, -1) + key;
+        } else {
+          expression += key;
+        }
+        render();
+        return;
+      }
+
+      // digit or decimal point
+      if (justEvaluated) {
+        expression = '0';
+        justEvaluated = false;
+      }
+
+      if (key === '.') {
+        const parts = expression.split(/[+\-*/]/);
+        const lastPart = parts[parts.length - 1];
+        if (lastPart.includes('.')) return;
+        expression += lastPart === '' ? '0.' : '.';
+        render();
+        return;
+      }
+
+      if (expression === '0') {
+        expression = key;
+      } else {
+        expression += key;
+      }
+      render();
+    }
+
+    function evaluate() {
+      if (expression === 'Error' || expression === 'Cannot divide by 0') return;
+
+      // Do not evaluate when the expression ends with an operator.
+      if (operators.includes(expression.slice(-1))) {
+        expression = expression.slice(0, -1);
+      }
+
+      // Catch division by zero before evaluating.
+      if (/\/0+(\.0+)?($|[+\-*/])/.test(expression)) {
+        expression = 'Cannot divide by 0';
+        justEvaluated = true;
+        render();
+        return;
+      }
+
+      try {
+        const result = Function('"use strict"; return (' + expression + ')')();
+        if (!Number.isFinite(result)) throw new Error('Invalid result');
+        expression = String(Math.round(result * 1e10) / 1e10);
+      } catch (err) {
+        expression = 'Error';
+      }
+      justEvaluated = true;
+      render();
+    }
+
+    document.querySelectorAll('.calc-key').forEach(function (button) {
+      button.addEventListener('click', function () {
+        pressKey(button.getAttribute('data-key'));
+      });
+    });
+  </script>
+</body>
+</html>

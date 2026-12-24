@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q25 · Person Account Object · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 25</span>
+    <nav><a href="q24.html">← Prev</a><a href="q26.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 25</span>
+      <h1>Person Account Object</h1>
+      <p class="question">Create an object literal called <span class="mono">personAccount</span>. It has <span class="mono">firstName</span>, <span class="mono">lastName</span>, <span class="mono">incomes</span>, <span class="mono">expenses</span> properties and it has <span class="mono">totalIncome</span>, <span class="mono">totalExpense</span>, <span class="mono">accountInfo</span>, <span class="mono">addIncome</span>, <span class="mono">addExpense</span> and <span class="mono">accountBalance</span> methods. Incomes is a set of incomes and its description and expenses is a set of incomes and its description.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="type">Transaction type</label>
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="desc">Description</label>
+          <input type="text" id="desc" value="Bonus">
+        </div>
+        <div class="field">
+          <label for="amount">Amount (Rs.)</label>
+          <input type="number" id="amount" value="5000" min="1">
+        </div>
+        <div class="field" style="align-content:end">
+          <button class="btn primary" onclick="addTransaction()" style="width:100%">Add Transaction</button>
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:16px">
+        <div class="stat"><div class="k">Total Income</div><div class="v green" id="totalIncome">—</div></div>
+        <div class="stat"><div class="k">Total Expense</div><div class="v red" id="totalExpense">—</div></div>
+        <div class="stat" style="background:#eff6ff;border-color:#bfdbfe"><div class="k">Account Balance</div><div class="v brand" id="balance">—</div></div>
+        <div class="stat"><div class="k">Transactions</div><div class="v" style="font-size:17px" id="counts">—</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div>
+          <h3 style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px">Incomes</h3>
+          <table class="data" id="incomeTable"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div>
+          <h3 style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px">Expenses</h3>
+          <table class="data" id="expenseTable"><thead><tr><th>Description</th><th>Amount</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+      <div class="output">
+        <h3>Account Info (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 25 · Person Account Object</footer>
+
+  <script>
+    const personAccount = {
+      firstName: 'Rupesh',
+      lastName: 'Karki',
+      incomes: [
+        { description: 'Salary', amount: 45000 },
+        { description: 'Freelance Project', amount: 12000 }
+      ],
+      expenses: [
+        { description: 'Rent', amount: 10000 },
+        { description: 'Food', amount: 6000 },
+        { description: 'Internet', amount: 1500 }
+      ],
+      totalIncome: function () {
+        return this.incomes.reduce(function (sum, item) { return sum + item.amount; }, 0);
+      },
+      totalExpense: function () {
+        return this.expenses.reduce(function (sum, item) { return sum + item.amount; }, 0);
+      },
+      accountBalance: function () {
+        return this.totalIncome() - this.totalExpense();
+      },
+      accountInfo: function () {
+        return this.firstName + ' ' + this.lastName + ' has total income Rs. ' +
+          this.totalIncome() + ', total expense Rs. ' + this.totalExpense() +
+          ' and balance Rs. ' + this.accountBalance() + '.';
+      },
+      addIncome: function (description, amount) {
+        this.incomes.push({ description: description, amount: amount });
+      },
+      addExpense: function (description, amount) {
+        this.expenses.push({ description: description, amount: amount });
+      }
+    };
+
+    function fillTable(tableId, items) {
+      const tbody = document.querySelector('#' + tableId + ' tbody');
+      tbody.innerHTML = '';
+      items.forEach(function (item) {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        const td2 = document.createElement('td');
+        td1.textContent = item.description;
+        td2.textContent = 'Rs. ' + item.amount;
+        td2.style.textAlign = 'right';
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      fillTable('incomeTable', personAccount.incomes);
+      fillTable('expenseTable', personAccount.expenses);
+      document.getElementById('totalIncome').textContent = 'Rs. ' + personAccount.totalIncome();
+      document.getElementById('totalExpense').textContent = 'Rs. ' + personAccount.totalExpense();
+      document.getElementById('balance').textContent = 'Rs. ' + personAccount.accountBalance();
+      document.getElementById('counts').textContent = personAccount.incomes.length + ' incomes, ' + personAccount.expenses.length + ' expenses';
+      document.getElementById('output').textContent =
+        'personAccount.accountInfo()\n  → ' + personAccount.accountInfo() + '\n\n' +
+        'totalIncome()   → Rs. ' + personAccount.totalIncome() + '\n' +
+        'totalExpense()  → Rs. ' + personAccount.totalExpense() + '\n' +
+        'accountBalance() → Rs. ' + personAccount.accountBalance();
+    }
+
+    function addTransaction() {
+      const type = document.getElementById('type').value;
+      const desc = document.getElementById('desc').value.trim();
+      const amount = Number(document.getElementById('amount').value);
+
+      if (!desc || !Number.isFinite(amount) || amount <= 0) {
+        alert('Please enter a description and a positive amount.');
+        return;
+      }
+
+      if (type === 'income') {
+        personAccount.addIncome(desc, amount);
+      } else {
+        personAccount.addExpense(desc, amount);
+      }
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

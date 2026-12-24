@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q19 · Calculate Age Using a Form · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 19</span>
+    <nav><a href="q18.html">← Prev</a><a href="q20.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 19</span>
+      <h1>Calculate Age Using a Form</h1>
+      <p class="question">Write a JavaScript program to calculate age taking input using form.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <form id="ageForm" onsubmit="handleSubmit(event)">
+        <div class="grid-2">
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" value="2000-05-15" required>
+          </div>
+          <div class="field">
+            <label for="asOf">Calculate age as on</label>
+            <input type="date" id="asOf" value="2026-12-24">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn primary">Calculate Age</button>
+        </div>
+      </form>
+
+      <div class="grid-3" style="margin-top:16px">
+        <div class="stat" style="background:#eff6ff;border-color:#bfdbfe;grid-column:span 2">
+          <div class="k">Age</div>
+          <div class="v brand" style="font-size:30px" id="ageResult">26 years, 7 months, 9 days</div>
+        </div>
+        <div class="stat">
+          <div class="k">Born On</div>
+          <div class="v mono" style="font-size:16px" id="dobOut">May 15, 2000</div>
+        </div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 19 · Calculate Age Using a Form</footer>
+
+  <script>
+    function calculateAge(dobStr, asOfStr) {
+      const dob = new Date(dobStr + 'T00:00:00');
+      const today = new Date(asOfStr + 'T00:00:00');
+      if (isNaN(dob) || isNaN(today)) return null;
+      if (dob > today) return { future: true };
+
+      let years = today.getFullYear() - dob.getFullYear();
+      let months = today.getMonth() - dob.getMonth();
+      let days = today.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        const previousMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += previousMonthDays;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+      return { years: years, months: months, days: days, future: false };
+    }
+
+    function formatLongDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const dobStr = document.getElementById('dob').value;
+      const asOfStr = document.getElementById('asOf').value;
+      const result = calculateAge(dobStr, asOfStr);
+      const output = document.getElementById('output');
+
+      if (!result) {
+        document.getElementById('ageResult').textContent = 'Invalid date';
+        output.textContent = 'Please choose valid dates.';
+        return;
+      }
+      if (result.future) {
+        document.getElementById('ageResult').textContent = 'Date of birth cannot be in the future';
+        document.getElementById('dobOut').textContent = formatLongDate(dobStr);
+        output.textContent = 'Date of birth cannot be in the future.';
+        return;
+      }
+
+      const ageText = result.years + ' years, ' + result.months + ' months, ' + result.days + ' days';
+      document.getElementById('ageResult').textContent = ageText;
+      document.getElementById('dobOut').textContent = formatLongDate(dobStr);
+      output.textContent =
+        'Date of Birth : ' + formatLongDate(dobStr) + '\n' +
+        'Age as on     : ' + formatLongDate(asOfStr) + '\n' +
+        'Age           : ' + ageText;
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      // Set as-of date to today's date if the user opens the page on another day.
+      const today = new Date();
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      document.getElementById('asOf').value = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+      handleSubmit(new Event('submit'));
+      window.handleSubmit = handleSubmit;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q36 · Cookie Operations · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 36</span>
+    <nav><a href="q35.html">← Prev</a><a href="q37.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 36</span>
+      <h1>Cookie Operations</h1>
+      <p class="question">Write a JavaScript Program to perform following task.<br>
+      <strong>a.</strong> to accept Key and Values from user and store into cookie &nbsp;
+      <strong>b.</strong> to read cookie according to key entered from user &nbsp;
+      <strong>c.</strong> to display all cookies into tabular format with key : values &nbsp;
+      <strong>d.</strong> to delete cookie according to key entered from user &nbsp;
+      <strong>e.</strong> delete all the cookies</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="key">Cookie Key</label>
+          <input type="text" id="key" value="theme" placeholder="e.g. theme">
+        </div>
+        <div class="field">
+          <label for="value">Cookie Value</label>
+          <input type="text" id="value" value="dark" placeholder="e.g. dark">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="handleSet()">Set Cookie</button>
+        <button class="btn" onclick="handleRead()">Read Cookie</button>
+        <button class="btn danger" onclick="handleDelete()">Delete Cookie</button>
+        <button class="btn danger" onclick="handleDeleteAll()">Delete All Cookies</button>
+        <button class="btn ghost" onclick="loadSampleCookies()">Load Sample Cookies</button>
+      </div>
+      <div class="alert success" id="status" style="margin-top:16px">All cookies are shown in the table below.</div>
+
+      <div class="output">
+        <h3>Read Result</h3>
+        <pre id="readOut">Click "Read Cookie" to read the cookie by key.</pre>
+      </div>
+
+      <div class="output">
+        <h3>All Cookies (key : value)</h3>
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data">
+            <thead><tr><th style="width:45%">Key</th><th>Value</th></tr></thead>
+            <tbody id="cookieTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="note">Cookies require an http(s):// address (such as the GitHub Pages URL). On first visit, three sample cookies are created so the table is populated; use the buttons to set, read, delete or clear cookies.</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 36 · Cookie Operations</footer>
+
+  <script>
+    function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + (days || 1) * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = encodeURIComponent(name) + '=' + encodeURIComponent(value) +
+        '; expires=' + expires + '; path=/; SameSite=Lax';
+    }
+
+    function getCookie(name) {
+      const target = encodeURIComponent(name) + '=';
+      const parts = document.cookie ? document.cookie.split('; ') : [];
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i].indexOf(target) === 0) {
+          return decodeURIComponent(parts[i].substring(target.length));
+        }
+      }
+      return null;
+    }
+
+    function getAllCookies() {
+      if (!document.cookie) return [];
+      return document.cookie.split('; ').map(function (part) {
+        const index = part.indexOf('=');
+        return {
+          key: decodeURIComponent(part.substring(0, index)),
+          value: decodeURIComponent(part.substring(index + 1))
+        };
+      });
+    }
+
+    function deleteCookie(name) {
+      document.cookie = encodeURIComponent(name) + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax';
+    }
+
+    function deleteAllCookies() {
+      getAllCookies().forEach(function (cookie) {
+        deleteCookie(cookie.key);
+      });
+    }
+
+    function showStatus(message, isError) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = 'alert ' + (isError ? 'error' : 'success');
+    }
+
+    function renderCookies() {
+      const cookies = getAllCookies();
+      const tbody = document.getElementById('cookieTable');
+      tbody.innerHTML = '';
+      if (cookies.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 2;
+        td.textContent = 'No cookies stored.';
+        td.style.color = '#5a687c';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      cookies.forEach(function (cookie) {
+        const tr = document.createElement('tr');
+        const keyTd = document.createElement('td');
+        const valueTd = document.createElement('td');
+        keyTd.className = 'mono';
+        keyTd.style.fontWeight = '700';
+        keyTd.textContent = cookie.key;
+        valueTd.className = 'mono';
+        valueTd.textContent = cookie.value;
+        tr.appendChild(keyTd);
+        tr.appendChild(valueTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleSet() {
+      const key = document.getElementById('key').value.trim();
+      const value = document.getElementById('value').value;
+      if (!key) {
+        showStatus('Please enter a cookie key.', true);
+        return;
+      }
+      setCookie(key, value, 1);
+      renderCookies();
+      showStatus("Cookie stored: " + key + " = " + value);
+    }
+
+    function handleRead() {
+      const key = document.getElementById('key').value.trim();
+      const out = document.getElementById('readOut');
+      if (!key) {
+        showStatus('Please enter a cookie key to read.', true);
+        return;
+      }
+      const value = getCookie(key);
+      if (value === null) {
+        out.textContent = "getCookie('" + key + "') → not found";
+        showStatus("Cookie '" + key + "' was not found.", true);
+      } else {
+        out.textContent = "getCookie('" + key + "') → " + key + ' = ' + value;
+        showStatus("Cookie read successfully: " + key + " = " + value);
+      }
+    }
+
+    function handleDelete() {
+      const key = document.getElementById('key').value.trim();
+      if (!key) {
+        showStatus('Please enter a cookie key to delete.', true);
+        return;
+      }
+      if (getCookie(key) === null) {
+        showStatus("Cookie '" + key + "' does not exist.", true);
+        return;
+      }
+      deleteCookie(key);
+      renderCookies();
+      showStatus("Cookie deleted: " + key);
+    }
+
+    function handleDeleteAll() {
+      const count = getAllCookies().length;
+      deleteAllCookies();
+      renderCookies();
+      document.getElementById('readOut').textContent = 'All cookies deleted.';
+      showStatus(count + ' cookie(s) deleted. document.cookie is now empty.', count === 0);
+    }
+
+    function loadSampleCookies() {
+      setCookie('theme', 'dark', 1);
+      setCookie('language', 'en', 1);
+      setCookie('student', 'Rupesh', 1);
+      renderCookies();
+      showStatus('Sample cookies loaded: theme, language, student.');
+    }
+
+    // First visit: populate sample cookies so the table has data to display.
+    if (getAllCookies().length === 0) {
+      setCookie('theme', 'dark', 1);
+      setCookie('language', 'en', 1);
+      setCookie('student', 'Rupesh', 1);
+    }
+    renderCookies();
+  </script>
+</body>
+</html>

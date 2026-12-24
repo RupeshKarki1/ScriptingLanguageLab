@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q2 · Alphabetical Order of a String · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 02</span>
+    <nav><a href="q01.html">← Prev</a><a href="q03.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 02</span>
+      <h1>Alphabetical Order of a String</h1>
+      <p class="question">Write a JavaScript function that returns a passed string with letters in alphabetical order.<br>
+      <strong>Example string:</strong> 'webmaster' &nbsp;→&nbsp; <strong>Expected Output:</strong> 'abeemrstw'</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="str">Enter a string</label>
+          <input type="text" id="str" value="webmaster">
+        </div>
+        <div class="stat">
+          <div class="k">Sorted String</div>
+          <div class="v brand mono" id="result">abeemrstw</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Sort Letters</button>
+        <button class="btn ghost" onclick="trySample('javascript')">Try 'javascript'</button>
+      </div>
+      <div class="output">
+        <h3>Output</h3>
+        <pre id="detail"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 02 · Alphabetical Order of a String</footer>
+
+  <script>
+    function alphabeticalOrder(str) {
+      return str.split('').sort().join('');
+    }
+
+    function run(value) {
+      const input = document.getElementById('str');
+      if (value !== undefined) input.value = value;
+      const text = input.value;
+      const sorted = alphabeticalOrder(text);
+      document.getElementById('result').textContent = sorted;
+      document.getElementById('detail').textContent =
+        "alphabeticalOrder('" + text + "')  →  '" + sorted + "'";
+    }
+
+    document.getElementById('str').addEventListener('input', () => run());
+    run();
+  </script>
+</body>
+</html>

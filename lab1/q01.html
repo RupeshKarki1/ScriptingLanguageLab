@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q1 · Reverse a Number · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 01</span>
+    <nav><a href="q02.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 01</span>
+      <h1>Reverse a Number</h1>
+      <p class="question">Write a JavaScript function that reverse a number.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="num">Enter an integer</label>
+          <input type="number" id="num" value="12345">
+        </div>
+        <div class="stat">
+          <div class="k">Reversed Number</div>
+          <div class="v brand mono" id="result">54321</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Reverse Number</button>
+        <button class="btn ghost" onclick="trySample(-1200)">Try -1200</button>
+      </div>
+      <div class="output">
+        <h3>Output</h3>
+        <pre id="detail"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 01 · Reverse a Number</footer>
+
+  <script>
+    function reverseNumber(num) {
+      const sign = num < 0 ? -1 : 1;
+      const reversed = Math.abs(num).toString().split('').reverse().join('');
+      return sign * parseInt(reversed, 10);
+    }
+
+    function run(value) {
+      const input = document.getElementById('num');
+      if (value !== undefined) input.value = value;
+      const num = parseInt(input.value, 10);
+      if (!Number.isFinite(num)) {
+        document.getElementById('result').textContent = 'Invalid';
+        document.getElementById('detail').textContent = 'Please enter a valid integer.';
+        return;
+      }
+      const reversed = reverseNumber(num);
+      document.getElementById('result').textContent = reversed;
+      document.getElementById('detail').textContent =
+        'reverseNumber(' + num + ')  →  ' + reversed;
+    }
+
+    document.getElementById('num').addEventListener('input', () => run());
+    run();
+  </script>
+</body>
+</html>

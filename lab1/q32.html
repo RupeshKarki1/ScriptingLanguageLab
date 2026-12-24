@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q32 · Counter App · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .counter-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #f7f8fa;
+      border: 1px solid #e3e8ef;
+      border-radius: 16px;
+      padding: 28px 30px 30px;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .counter-shell h2 {
+      margin: 0 0 22px;
+      font-size: 20px;
+      color: #111827;
+      display: block;
+    }
+    .counter-shell h2::before { display: none; }
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin-bottom: 18px;
+    }
+    .counter-btn {
+      width: 74px;
+      height: 38px;
+      border: 0;
+      border-radius: 7px;
+      background: #2e7d32;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+      box-shadow: 0 2px 0 #1b5e20;
+    }
+    .counter-btn:hover { background: #256628; }
+    .counter-btn:active { transform: translateY(1px); box-shadow: none; }
+    .counter-display {
+      width: 82px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      background: #f4cccc;
+      color: #111827;
+      border-radius: 7px;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1px solid #e8b4b4;
+    }
+    .counter-reset {
+      width: 68px;
+      height: 30px;
+      font-size: 12px;
+      border-radius: 5px;
+      box-shadow: 0 2px 0 #1b5e20;
+    }
+    .counter-status {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 32</span>
+    <nav><a href="q31.html">← Prev</a><a href="q33.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 32</span>
+      <h1>Counter App</h1>
+      <p class="question">Write JavaScript program to generate following program counter. <span class="muted">(Title “Counter App” with + / − buttons, a counter display and a Reset button.)</span></p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="counter-shell">
+        <h2>Counter App</h2>
+        <div class="counter-row">
+          <button class="counter-btn" id="incBtn" onclick="changeCount(1)" aria-label="Increase">+</button>
+          <div class="counter-display" id="count">4</div>
+          <button class="counter-btn" id="decBtn" onclick="changeCount(-1)" aria-label="Decrease">−</button>
+        </div>
+        <button class="counter-btn counter-reset" onclick="resetCount()">Reset</button>
+        <div class="counter-status" id="status">Counter starts at 4 (as shown in the question).</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 32 · Counter App</footer>
+
+  <script>
+    const START_VALUE = 4;
+    let count = START_VALUE;
+
+    function updateDisplay(message) {
+      document.getElementById('count').textContent = count;
+      if (message) document.getElementById('status').textContent = message;
+    }
+
+    function changeCount(delta) {
+      count += delta;
+      updateDisplay('Counter ' + (delta > 0 ? 'increased' : 'decreased') + ' by 1 → ' + count);
+    }
+
+    function resetCount() {
+      count = START_VALUE;
+      updateDisplay('Counter reset to ' + START_VALUE + '.');
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>

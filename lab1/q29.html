@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q29 · Numbers 0–100 with Even, Odd &amp; Prime Colors · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 29</span>
+    <nav><a href="q28.html">← Prev</a><a href="q30.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 29</span>
+      <h1>Numbers 0–100 with Even, Odd &amp; Prime Colors</h1>
+      <p class="question">Create a div container on HTML document and create 0 to 100 numbers dynamically and append to the container div.<br>
+      <strong>a.</strong> Even numbers background is green &nbsp;
+      <strong>b.</strong> Odd numbers background is yellow &nbsp;
+      <strong>c.</strong> Prime numbers background is red</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#4ade80"></i>Even <b id="evenCount">0</b></span>
+        <span><i class="dot" style="background:#facc15"></i>Odd <b id="oddCount">0</b></span>
+        <span><i class="dot" style="background:#ef4444"></i>Prime <b id="primeCount">0</b></span>
+      </div>
+      <div id="container" class="num-grid"></div>
+      <div class="note">Prime numbers are shown in red first (priority), so 2 is red even though it is even; 0 is treated as even and 1 as odd. Range: 0 to 100 (101 numbers).</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 29 · Numbers 0–100</footer>
+
+  <script>
+    function isPrime(n) {
+      if (n < 2) return false;
+      for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    }
+
+    function buildNumbers() {
+      const container = document.getElementById('container');
+      const counts = { even: 0, odd: 0, prime: 0 };
+
+      for (let n = 0; n <= 100; n++) {
+        let type;
+        if (isPrime(n)) {
+          type = 'prime';
+        } else if (n % 2 === 0) {
+          type = 'even';
+        } else {
+          type = 'odd';
+        }
+        counts[type]++;
+
+        const box = document.createElement('div');
+        box.className = 'num-box ' + type;
+        box.textContent = n;
+        box.title = n + ' is ' + type;
+        container.appendChild(box);
+      }
+
+      document.getElementById('evenCount').textContent = counts.even;
+      document.getElementById('oddCount').textContent = counts.odd;
+      document.getElementById('primeCount').textContent = counts.prime;
+    }
+
+    buildNumbers();
+  </script>
+</body>
+</html>

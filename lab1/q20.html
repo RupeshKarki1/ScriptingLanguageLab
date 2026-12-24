@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q20 · Time Difference in Days Between Two Dates · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 20</span>
+    <nav><a href="q19.html">← Prev</a><a href="q21.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 20</span>
+      <h1>Time Difference in Days Between Two Dates</h1>
+      <p class="question">Write a JavaScript function to get time differences in days between two dates.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="start">Start date &amp; time</label>
+          <input type="datetime-local" id="start" value="2026-01-01T10:00">
+        </div>
+        <div class="field">
+          <label for="end">End date &amp; time</label>
+          <input type="datetime-local" id="end" value="2026-01-11T15:00">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Calculate Time Difference</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac">
+          <div class="k">Difference in Days</div>
+          <div class="v green" style="font-size:28px" id="result">10.21 days</div>
+        </div>
+        <div class="stat">
+          <div class="k">Full Days &amp; Hours</div>
+          <div class="v mono" style="font-size:20px" id="detail">10 days 5 hours</div>
+        </div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 20 · Time Difference in Days Between Two Dates</footer>
+
+  <script>
+    function timeDifferenceInDays(startStr, endStr) {
+      const start = new Date(startStr);
+      const end = new Date(endStr);
+      if (isNaN(start) || isNaN(end)) return null;
+      const diffMs = Math.abs(end - start);
+      const days = diffMs / (1000 * 60 * 60 * 24);
+      const fullDays = Math.floor(days);
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+      return { days: days, fullDays: fullDays, hours: hours, minutes: minutes };
+    }
+
+    function run() {
+      const startStr = document.getElementById('start').value;
+      const endStr = document.getElementById('end').value;
+      const output = document.getElementById('output');
+      const result = timeDifferenceInDays(startStr, endStr);
+
+      if (!result) {
+        document.getElementById('result').textContent = 'Invalid date';
+        document.getElementById('detail').textContent = '—';
+        output.textContent = 'Please choose two valid date-time values.';
+        return;
+      }
+
+      document.getElementById('result').textContent = result.days.toFixed(2) + ' days';
+      document.getElementById('detail').textContent =
+        result.fullDays + ' days ' + result.hours + ' hours ' + result.minutes + ' minutes';
+      output.textContent =
+        'Start      : ' + startStr.replace('T', ' ') + '\n' +
+        'End        : ' + endStr.replace('T', ' ') + '\n' +
+        'Difference : ' + result.days.toFixed(2) + ' days\n' +
+        'Whole days : ' + result.fullDays + ' days, ' + result.hours + ' hours, ' + result.minutes + ' minutes';
+    }
+
+    document.getElementById('start').addEventListener('change', run);
+    document.getElementById('end').addEventListener('change', run);
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q30 · 50 Countries in a 6-Column Table · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .countries-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 6px;
+      table-layout: fixed;
+      margin-top: 4px;
+    }
+    .countries-table td {
+      background: #f8fafd;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #263548;
+      vertical-align: top;
+      line-height: 1.3;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .countries-table td .no {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 999px;
+      padding: 1px 6px;
+      margin-right: 4px;
+    }
+    .countries-table td.empty { background: #fbfcfe; border-style: dashed; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 30</span>
+    <nav><a href="q29.html">← Prev</a><a href="q31.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 30</span>
+      <h1>50 Countries in a 6-Column Table</h1>
+      <p class="question">Write JavaScript program that use countries array to display 50 countries into tabular format 6 countries in a row.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="table-wrap" style="margin-top:0">
+        <table class="countries-table" id="countriesTable"></table>
+      </div>
+      <div class="note" id="tableInfo">50 countries · 6 countries per row</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 30 · 50 Countries in a 6-Column Table</footer>
+
+  <script>
+    const countries = [
+      'Nepal', 'India', 'China', 'Japan', 'South Korea', 'United States',
+      'Canada', 'Mexico', 'Brazil', 'Argentina', 'United Kingdom', 'France',
+      'Germany', 'Italy', 'Spain', 'Portugal', 'Netherlands', 'Belgium',
+      'Switzerland', 'Sweden', 'Norway', 'Denmark', 'Finland', 'Poland',
+      'Greece', 'Russia', 'Ukraine', 'Turkey', 'Egypt', 'South Africa',
+      'Nigeria', 'Kenya', 'Morocco', 'Ghana', 'Ethiopia', 'Australia',
+      'New Zealand', 'Indonesia', 'Malaysia', 'Singapore', 'Thailand', 'Vietnam',
+      'Philippines', 'Pakistan', 'Bangladesh', 'Sri Lanka', 'Bhutan', 'Maldives',
+      'Saudi Arabia', 'United Arab Emirates'
+    ];
+
+    function buildCountryTable() {
+      const table = document.getElementById('countriesTable');
+      table.innerHTML = '';
+      const perRow = 6;
+
+      for (let i = 0; i < countries.length; i += perRow) {
+        const tr = document.createElement('tr');
+        for (let j = i; j < i + perRow; j++) {
+          const td = document.createElement('td');
+          if (j < countries.length) {
+            const no = document.createElement('span');
+            no.className = 'no';
+            no.textContent = j + 1;
+            td.appendChild(no);
+            td.appendChild(document.createTextNode(countries[j]));
+          } else {
+            td.className = 'empty';
+            td.textContent = '—';
+          }
+          tr.appendChild(td);
+        }
+        table.appendChild(tr);
+      }
+
+      document.getElementById('tableInfo').textContent =
+        countries.length + ' countries · ' + perRow + ' countries per row · ' +
+        table.rows.length + ' rows';
+    }
+
+    buildCountryTable();
+  </script>
+</body>
+</html>

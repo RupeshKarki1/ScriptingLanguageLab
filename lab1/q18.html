@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q18 · Difference Between Two Dates in Days · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 18</span>
+    <nav><a href="q17.html">← Prev</a><a href="q19.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 18</span>
+      <h1>Difference Between Two Dates in Days</h1>
+      <p class="question">Write a JavaScript function to get difference between two dates in days.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="date1">First date</label>
+          <input type="date" id="date1" value="2024-01-01">
+        </div>
+        <div class="field">
+          <label for="date2">Second date</label>
+          <input type="date" id="date2" value="2024-03-01">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Calculate Difference</button>
+      </div>
+      <div class="stat" style="margin-top:16px;background:#f0fdf4;border-color:#86efac;text-align:center">
+        <div class="k">Difference</div>
+        <div class="v green" style="font-size:34px" id="result">60 days</div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 18 · Difference Between Two Dates in Days</footer>
+
+  <script>
+    function differenceInDays(dateStr1, dateStr2) {
+      const oneDay = 1000 * 60 * 60 * 24;
+      const d1 = new Date(dateStr1);
+      const d2 = new Date(dateStr2);
+      if (isNaN(d1) || isNaN(d2)) return null;
+      return Math.round(Math.abs(d2 - d1) / oneDay);
+    }
+
+    function run() {
+      const v1 = document.getElementById('date1').value;
+      const v2 = document.getElementById('date2').value;
+      const output = document.getElementById('output');
+      const days = differenceInDays(v1, v2);
+
+      if (days === null) {
+        document.getElementById('result').textContent = 'Invalid date';
+        output.textContent = 'Please select two valid dates.';
+        return;
+      }
+
+      document.getElementById('result').textContent = days + (days === 1 ? ' day' : ' days');
+      output.textContent =
+        'Date 1     : ' + v1 + '\n' +
+        'Date 2     : ' + v2 + '\n' +
+        'Difference : ' + days + (days === 1 ? ' day' : ' days');
+    }
+
+    document.getElementById('date1').addEventListener('change', run);
+    document.getElementById('date2').addEventListener('change', run);
+    run();
+  </script>
+</body>
+</html>

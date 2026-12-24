@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q27 · DOM Manipulation Steps · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stage { display: grid; gap: 10px; margin-bottom: 14px; }
+    .stage p {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafd;
+      border: 1px solid var(--line);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 27</span>
+    <nav><a href="q26.html">← Prev</a><a href="q28.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 27</span>
+      <h1>DOM Manipulation Steps (a–i)</h1>
+      <div class="question">Write JavaScript program to perform following steps of task for DOM manipulation:<br>
+      <strong>a.</strong> Get the first paragraph by using document.querySelector(tagname) and tag name &nbsp;
+      <strong>b.</strong> Get each paragraph using document.querySelector('#id') and by their id &nbsp;
+      <strong>c.</strong> Get all p as nodeList using document.querySelectorAll(tagname) &nbsp;
+      <strong>d.</strong> Loop through the nodeList and get the text content of each paragraph &nbsp;
+      <strong>e.</strong> Set a text content to fourth paragraph, "Fourth Paragraph" &nbsp;
+      <strong>f.</strong> Set id and class attribute for all the paragraphs using different attribute setting methods &nbsp;
+      <strong>g.</strong> Change style of each paragraph using JavaScript (color, background, border, font-size, font-family) &nbsp;
+      <strong>h.</strong> Select all paragraphs and loop through each element and give the first and third paragraph a color of green, and the second and the fourth paragraph a red color &nbsp;
+      <strong>i.</strong> Set text content, id and class to each paragraph</div>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="stage" id="stage">
+        <p id="p1">Paragraph 1</p>
+        <p id="p2">Paragraph 2</p>
+        <p id="p3">Paragraph 3</p>
+        <p id="p4">Paragraph 4</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="runAllSteps()">Run Steps a → i</button>
+        <button class="btn ghost" onclick="resetParagraphs()">Reset Paragraphs</button>
+      </div>
+      <div class="output">
+        <h3>Operation Log (console)</h3>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 27 · DOM Manipulation Steps</footer>
+
+  <script>
+    const initialParagraphs = [
+      { id: 'p1', text: 'Paragraph 1' },
+      { id: 'p2', text: 'Paragraph 2' },
+      { id: 'p3', text: 'Paragraph 3' },
+      { id: 'p4', text: 'Paragraph 4' }
+    ];
+
+    function addLog(step, message) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = step + '. ' + message;
+      document.getElementById('log').appendChild(line);
+    }
+
+    function resetParagraphs() {
+      const stage = document.getElementById('stage');
+      stage.innerHTML = '';
+      initialParagraphs.forEach(function (item) {
+        const p = document.createElement('p');
+        p.id = item.id;
+        p.textContent = item.text;
+        stage.appendChild(p);
+      });
+      document.getElementById('log').innerHTML = '';
+    }
+
+    function runAllSteps() {
+      resetParagraphs();
+
+      // a. Get the first paragraph using getElementsByTagName(tagname)
+      const firstByTag = document.getElementsByTagName('p')[0];
+      addLog('a', "getElementsByTagName('p')[0] → " + firstByTag.textContent);
+
+      // b. Get each paragraph using querySelector('#id')
+      const byId = initialParagraphs.map(function (item) {
+        return document.querySelector('#' + item.id);
+      });
+      addLog('b', "querySelector('#p1'), ('#p2'), ('#p3'), ('#p4') → " +
+        byId.map(function (p) { return p.textContent; }).join(' | '));
+
+      // c. Get all paragraphs as a NodeList using querySelectorAll(tagname)
+      const nodeList = document.querySelectorAll('p');
+      addLog('c', "querySelectorAll('p') → NodeList with " + nodeList.length + ' paragraphs');
+
+      // d. Loop through the NodeList and get text content of each paragraph
+      const texts = [];
+      nodeList.forEach(function (p) {
+        texts.push(p.textContent);
+      });
+      addLog('d', 'Text content of each paragraph → ' + texts.join(' | '));
+
+      // e. Set text content of the fourth paragraph to "Fourth Paragraph"
+      document.querySelector('#p4').textContent = 'Fourth Paragraph';
+      addLog('e', "Fourth paragraph textContent set to '" + document.querySelector('#p4').textContent + "'");
+
+      // f. Set id and class attributes using different attribute setting methods
+      const paragraphs = document.querySelectorAll('p');
+      paragraphs[0].setAttribute('id', 'first-paragraph');
+      paragraphs[0].setAttribute('class', 'dom-para');
+      paragraphs[1].id = 'second-paragraph';
+      paragraphs[1].className = 'dom-para';
+      paragraphs[2].setAttribute('id', 'third-paragraph');
+      paragraphs[2].classList.add('dom-para');
+      paragraphs[3].setAttribute('id', 'fourth-paragraph');
+      paragraphs[3].classList.add('dom-para');
+      addLog('f', "setAttribute(), .id / .className and classList.add() used → ids: " +
+        Array.from(paragraphs).map(function (p) { return p.id; }).join(', ') + '; class: dom-para');
+
+      // g. Change style of each paragraph using JavaScript
+      const backgrounds = ['#eef2ff', '#ecfdf5', '#fff7ed', '#fdf2f8'];
+      paragraphs.forEach(function (p, index) {
+        p.style.color = '#334155';
+        p.style.backgroundColor = backgrounds[index];
+        p.style.border = '2px solid #cbd5e1';
+        p.style.fontSize = '16px';
+        p.style.fontFamily = 'Georgia, serif';
+        p.style.padding = '12px 14px';
+      });
+      addLog('g', 'style.color, backgroundColor, border, fontSize and fontFamily changed on each paragraph');
+
+      // h. Loop through all paragraphs: first & third green, second & fourth red
+      paragraphs.forEach(function (p, index) {
+        if (index === 0 || index === 2) {
+          p.style.color = 'green';
+        } else {
+          p.style.color = 'red';
+        }
+      });
+      addLog('h', 'Paragraph 1 & 3 color = green; Paragraph 2 & 4 color = red');
+
+      // i. Set text content, id and class to each paragraph
+      paragraphs.forEach(function (p, index) {
+        p.textContent = 'Paragraph ' + (index + 1) + ' — updated via DOM';
+        p.id = 'para-' + (index + 1);
+        p.className = 'dom-paragraph final';
+      });
+      addLog('i', 'Final textContent, id and class set → ' +
+        Array.from(paragraphs).map(function (p) { return '#' + p.id + '.' + p.className.replace(' ', '.'); }).join(' | '));
+    }
+
+    runAllSteps();
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q14 · Sort Items of an Array · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 14</span>
+    <nav><a href="q13.html">← Prev</a><a href="q15.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 14</span>
+      <h1>Sort Items of an Array</h1>
+      <p class="question">Write a JavaScript program to sort the items of an array.<br>
+      <strong>Sample array:</strong> <span class="mono">var arr1 = [ 3, 8, 7, 6, 5, -4, 3, 2, 1 ];</span><br>
+      <strong>Sample Output:</strong> <span class="mono">-4,-3,1,2,3,5,6,7,8</span></p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="field">
+        <label for="arr">Array elements (comma separated)</label>
+        <input type="text" id="arr" value="3, 8, 7, 6, 5, -4, 3, 2, 1">
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Sort Array</button>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="stat"><div class="k">Original Array</div><div class="v mono" style="font-size:17px" id="original">3,8,7,6,5,-4,3,2,1</div></div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac"><div class="k">Sorted Array (Ascending)</div><div class="v green mono" style="font-size:17px" id="result">-4,1,2,3,3,5,6,7,8</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+      <div class="note">Note: the printed question gives two <span class="mono">3</span> values in the sample array but shows <span class="mono">-3</span> in its sample output. Sorting the array as printed gives the output above; if the second <span class="mono">3</span> is treated as <span class="mono">-3</span>, the sorted output becomes <span class="mono">-4,-3,1,2,3,5,6,7,8</span>, matching the printed sample output.</div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 14 · Sort Items of an Array</footer>
+
+  <script>
+    function sortArray(arr) {
+      return arr.slice().sort(function (a, b) { return a - b; });
+    }
+
+    function run() {
+      const raw = document.getElementById('arr').value;
+      const numbers = raw.split(',').map(function (s) { return Number(s.trim()); }).filter(function (n) { return Number.isFinite(n); });
+      if (numbers.length === 0) {
+        document.getElementById('output').textContent = 'Please enter numbers separated by commas.';
+        return;
+      }
+      const sorted = sortArray(numbers);
+      document.getElementById('original').textContent = numbers.join(',');
+      document.getElementById('result').textContent = sorted.join(',');
+      document.getElementById('output').textContent =
+        'Original array : [' + numbers.join(', ') + ']\n' +
+        'Sorted array   : ' + sorted.join(',') + '\n' +
+        'join(",")      : ' + sorted.join(',');
+    }
+
+    document.getElementById('arr').addEventListener('input', run);
+    run();
+  </script>
+</body>
+</html>

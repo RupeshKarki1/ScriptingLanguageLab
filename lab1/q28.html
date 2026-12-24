@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q28 · Asabeneh Yetayeh Challenges App · Lab 1</title>
+</head>
+<body>
+  <div class="wrapper">
+    <h1>Asabeneh Yetayeh challenges in 2020</h1>
+    <h2>30DaysOfJavaScript Challenge</h2>
+    <ul>
+      <li>Python Challenge Done</li>
+      <li>JavaScript Challenge Ongoing</li>
+      <li>React Challenge Coming</li>
+      <li>FullStack Challenge Coming</li>
+      <li>DataAnalysis Challenge Coming</li>
+      <li>ReactNative Challenge Coming</li>
+      <li>MachineLearning Challenge Coming</li>
+    </ul>
+  </div>
+
+  <script>
+    // Apply all styles using JavaScript only (no external CSS file).
+    const style = document.createElement('style');
+    style.textContent = `
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(160deg, #f4f7fb 0%, #e8eefc 100%);
+        color: #172033;
+        min-height: 100vh;
+        padding: 42px 20px 60px;
+        line-height: 1.5;
+      }
+      .back-link {
+        position: fixed;
+        top: 14px;
+        left: 16px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #3152c9;
+        text-decoration: none;
+        background: rgba(255,255,255,.92);
+        border: 1px solid #dce4ef;
+        border-radius: 999px;
+        padding: 7px 14px;
+        box-shadow: 0 6px 18px rgba(23,32,51,.08);
+      }
+      .back-link:hover { text-decoration: underline; }
+      .wrapper {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #dce4ef;
+        border-radius: 20px;
+        padding: 30px 34px 36px;
+        box-shadow: 0 18px 44px rgba(23,32,51,.10);
+      }
+      h1 {
+        margin: 0 0 6px;
+        text-align: center;
+        font-size: clamp(22px, 3.2vw, 32px);
+        letter-spacing: -0.02em;
+        color: #172033;
+      }
+      h1 span { transition: color .35s; }
+      h2 {
+        margin: 0 0 16px;
+        text-align: center;
+        font-size: clamp(16px, 2.2vw, 21px);
+        color: #3152c9;
+        font-weight: 700;
+      }
+      .date-time {
+        width: fit-content;
+        margin: 0 auto 22px;
+        padding: 9px 22px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: .03em;
+        transition: background-color .4s;
+        box-shadow: 0 6px 16px rgba(23,32,51,.14);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 11px;
+      }
+      li {
+        padding: 14px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 15.5px;
+        letter-spacing: .01em;
+        box-shadow: 0 4px 12px rgba(23,32,51,.08);
+        transition: background-color .4s, transform .15s;
+      }
+      li:hover { transform: translateX(4px); }
+      li.done { color: #ffffff; }
+      li.ongoing { color: #3b2f04; }
+      li.coming { color: #ffffff; }
+    `;
+    document.head.appendChild(style);
+
+    // Back link (created with JavaScript too)
+    const backLink = document.createElement('a');
+    backLink.className = 'back-link';
+    backLink.href = 'index.html';
+    backLink.textContent = '← Lab 1';
+    document.body.appendChild(backLink);
+
+    // a. Year color changes every 1 second
+    const h1 = document.querySelector('h1');
+    h1.innerHTML = 'Asabeneh Yetayeh challenges in <span id="year">2020</span>';
+    const yearSpan = document.getElementById('year');
+    const yearColors = ['#e11d48', '#7c3aed', '#2563eb', '#059669', '#d97706', '#0891b2'];
+    let yearIndex = 0;
+    yearSpan.style.color = yearColors[0];
+    setInterval(function () {
+      yearIndex = (yearIndex + 1) % yearColors.length;
+      yearSpan.style.color = yearColors[yearIndex];
+    }, 1000);
+
+    // b. Date and time background color changes every 1 second
+    const dateTime = document.createElement('div');
+    dateTime.className = 'date-time';
+    h1.insertAdjacentElement('afterend', dateTime);
+    const bgColors = ['#3152c9', '#0f766e', '#b45309', '#be185d', '#6d28d9', '#0369a1'];
+    let bgIndex = 0;
+
+    function updateDateTime() {
+      const now = new Date();
+      dateTime.textContent = now.toLocaleString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      dateTime.style.backgroundColor = bgColors[bgIndex];
+      bgIndex = (bgIndex + 1) % bgColors.length;
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // c, d, e. Completed = green, Ongoing = yellow, Coming = red
+    document.querySelectorAll('li').forEach(function (item) {
+      const text = item.textContent;
+      if (text.includes('Done')) {
+        item.classList.add('done');
+        item.style.backgroundColor = '#16a34a';
+      } else if (text.includes('Ongoing')) {
+        item.classList.add('ongoing');
+        item.style.backgroundColor = '#facc15';
+      } else if (text.includes('Coming')) {
+        item.classList.add('coming');
+        item.style.backgroundColor = '#dc2626';
+      }
+    });
+  </script>
+</body>
+</html>

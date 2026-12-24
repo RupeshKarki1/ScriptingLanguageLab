@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q21 · Get the Weekend Date · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 21</span>
+    <nav><a href="q20.html">← Prev</a><a href="q22.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 21</span>
+      <h1>Get the Weekend Date</h1>
+      <p class="question">Write a JavaScript function to get the weekend date.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="baseDate">Select a date</label>
+          <input type="date" id="baseDate">
+        </div>
+        <div class="stat">
+          <div class="k">Is the selected date a weekend?</div>
+          <div class="v" id="isWeekend">—</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Get Weekend Date</button>
+      </div>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="stat"><div class="k">Selected Date</div><div class="v mono" style="font-size:16px" id="baseOut">—</div></div>
+        <div class="stat" style="background:#eff6ff;border-color:#bfdbfe"><div class="k">Weekend Saturday</div><div class="v brand mono" style="font-size:16px" id="satOut">—</div></div>
+        <div class="stat" style="background:#f0fdf4;border-color:#86efac"><div class="k">Weekend Sunday</div><div class="v green mono" style="font-size:16px" id="sunOut">—</div></div>
+      </div>
+      <div class="output">
+        <h3>Program Output (console)</h3>
+        <pre id="output"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 21 · Get the Weekend Date</footer>
+
+  <script>
+    const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function formatDate(date) {
+      return weekdayNames[date.getDay()] + ', ' + date.getDate() + ' ' + monthNames[date.getMonth()] + ' ' + date.getFullYear();
+    }
+
+    function isWeekend(date) {
+      const day = date.getDay();
+      return day === 0 || day === 6;
+    }
+
+    function getWeekendDate(baseDate) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const day = d.getDay();
+      let saturday = new Date(d);
+
+      if (day === 0) {
+        // Sunday belongs to the current weekend; show its Saturday and Sunday.
+        saturday.setDate(d.getDate() - 1);
+      } else {
+        const daysUntilSaturday = (6 - day + 7) % 7;
+        saturday.setDate(d.getDate() + daysUntilSaturday);
+      }
+
+      const sunday = new Date(saturday);
+      sunday.setDate(saturday.getDate() + 1);
+      return { saturday: saturday, sunday: sunday };
+    }
+
+    function toInputValue(date) {
+      const pad = function (n) { return String(n).padStart(2, '0'); };
+      return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function run() {
+      const value = document.getElementById('baseDate').value;
+      if (!value) return;
+      const base = new Date(value + 'T00:00:00');
+      const weekend = getWeekendDate(base);
+      const weekendText = isWeekend(base) ? 'Yes — it is a weekend' : 'No — it is a weekday';
+
+      document.getElementById('baseOut').textContent = formatDate(base);
+      document.getElementById('satOut').textContent = formatDate(weekend.saturday);
+      document.getElementById('sunOut').textContent = formatDate(weekend.sunday);
+      const isWk = document.getElementById('isWeekend');
+      isWk.textContent = weekendText;
+      isWk.style.color = isWeekend(base) ? '#b45309' : '#0f766e';
+
+      document.getElementById('output').textContent =
+        'Selected date  : ' + formatDate(base) + '\n' +
+        'Is weekend?    : ' + (isWeekend(base) ? 'Yes' : 'No') + '\n' +
+        'Weekend dates  : ' + formatDate(weekend.saturday) + ' and ' + formatDate(weekend.sunday);
+    }
+
+    document.getElementById('baseDate').addEventListener('change', run);
+    const today = new Date();
+    document.getElementById('baseDate').value = toInputValue(today);
+    run();
+  </script>
+</body>
+</html>

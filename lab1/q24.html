@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q24 · Dog Object · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 24</span>
+    <nav><a href="q23.html">← Prev</a><a href="q25.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 24</span>
+      <h1>Dog Object</h1>
+      <p class="question">Write a JavaScript program to perform following task.<br>
+      <strong>a.</strong> Create an empty object called dog &nbsp;
+      <strong>b.</strong> Print the dog object on the console<br>
+      <strong>c.</strong> Add name, legs, color, age and bark properties for the dog object. The bark property is a method which return woof woof<br>
+      <strong>d.</strong> Get name, legs, color, age and bark value from the dog object &nbsp;
+      <strong>e.</strong> Set new properties the dog object: breed, getDogInfo</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="stat">
+          <div class="k">Dog Properties (after step c)</div>
+          <table class="data" style="margin-top:8px">
+            <tbody>
+              <tr><th style="width:42%">Property</th><th>Value</th></tr>
+              <tr><td>name</td><td class="mono" id="vName">—</td></tr>
+              <tr><td>legs</td><td class="mono" id="vLegs">—</td></tr>
+              <tr><td>color</td><td class="mono" id="vColor">—</td></tr>
+              <tr><td>age</td><td class="mono" id="vAge">—</td></tr>
+              <tr><td>bark()</td><td class="mono" id="vBark">—</td></tr>
+              <tr><td>breed</td><td class="mono" id="vBreed">—</td></tr>
+              <tr><td>getDogInfo()</td><td id="vInfo">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="k" style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Console Output</div>
+          <div class="console" id="consoleOut"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 24 · Dog Object</footer>
+
+  <script>
+    // a. Create an empty object called dog
+    const dog = {};
+    const logLines = [];
+    logLines.push('b. Initial dog object: ' + JSON.stringify(dog));
+
+    // c. Add properties; bark is a method that returns "woof woof"
+    dog.name = 'Buddy';
+    dog.legs = 4;
+    dog.color = 'Brown';
+    dog.age = 3;
+    dog.bark = function () {
+      return 'woof woof';
+    };
+
+    logLines.push('c. After adding properties: name, legs, color, age, bark()');
+    logLines.push('   Object.keys(dog) -> ' + Object.keys(dog).join(', '));
+
+    // d. Get values from the dog object
+    logLines.push('d. dog.name = ' + dog.name);
+    logLines.push('   dog.legs = ' + dog.legs);
+    logLines.push('   dog.color = ' + dog.color);
+    logLines.push('   dog.age = ' + dog.age);
+    logLines.push('   dog.bark() = ' + dog.bark());
+
+    // e. Set new properties: breed and getDogInfo
+    dog.breed = 'Labrador';
+    dog.getDogInfo = function () {
+      return this.name + ' is a ' + this.age + '-year-old ' + this.color + ' ' +
+        this.breed + ' with ' + this.legs + ' legs.';
+    };
+
+    logLines.push('e. Added dog.breed and dog.getDogInfo()');
+    logLines.push('   dog.breed = ' + dog.breed);
+    logLines.push('   dog.getDogInfo() = ' + dog.getDogInfo());
+
+    document.getElementById('vName').textContent = dog.name;
+    document.getElementById('vLegs').textContent = dog.legs;
+    document.getElementById('vColor').textContent = dog.color;
+    document.getElementById('vAge').textContent = dog.age;
+    document.getElementById('vBark').textContent = '"' + dog.bark() + '"';
+    document.getElementById('vBreed').textContent = dog.breed;
+    document.getElementById('vInfo').textContent = dog.getDogInfo();
+    document.getElementById('consoleOut').textContent = logLines.join('\n');
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q35 · Digital Clock · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .digital-stage {
+      background: linear-gradient(135deg, #e100ff 0%, #7f00ff 100%);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(127, 0, 255, 0.28);
+    }
+    .digital-stage h2 {
+      margin: 0 0 20px;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(22px, 3.4vw, 32px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+    }
+    .digital-stage h2::before { display: none; }
+    .digital-time {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 18px);
+      flex-wrap: wrap;
+    }
+    .digit-box {
+      width: clamp(82px, 16vw, 128px);
+      height: clamp(78px, 14vw, 108px);
+      display: grid;
+      place-items: center;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: clamp(44px, 9vw, 74px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.18);
+    }
+    .colon {
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(40px, 8vw, 64px);
+      font-weight: 900;
+      line-height: 1;
+      padding-bottom: 6px;
+    }
+    .digital-sub {
+      margin-top: 20px;
+      color: #f5e8ff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 35</span>
+    <nav><a href="q34.html">← Prev</a><a href="q36.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 35</span>
+      <h1>Digital Clock</h1>
+      <p class="question">Create a digital clock using HTML, CSS and JavaScript.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="digital-stage">
+        <h2>Digital Clock</h2>
+        <div class="digital-time">
+          <div class="digit-box" id="hours">00</div>
+          <span class="colon">:</span>
+          <div class="digit-box" id="minutes">00</div>
+          <span class="colon">:</span>
+          <div class="digit-box" id="seconds">00</div>
+        </div>
+        <div class="digital-sub">24-hour format · updates every second</div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 35 · Digital Clock</footer>
+
+  <script>
+    function updateDigitalClock() {
+      const now = new Date();
+      const pad = function (value) { return String(value).padStart(2, '0'); };
+      document.getElementById('hours').textContent = pad(now.getHours());
+      document.getElementById('minutes').textContent = pad(now.getMinutes());
+      document.getElementById('seconds').textContent = pad(now.getSeconds());
+    }
+
+    updateDigitalClock();
+    setInterval(updateDigitalClock, 1000);
+  </script>
+</body>
+</html>

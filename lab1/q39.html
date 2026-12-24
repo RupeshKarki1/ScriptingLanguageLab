@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q39 · Form Validation · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 39</span>
+    <nav><a href="q38.html">← Prev</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 39</span>
+      <h1>Form Validation</h1>
+      <p class="question">Design and validate form with following condition using HTML, CSS and JavaScript.<br>
+      <strong>a.</strong> Form field: Name, Address, Username, Email, Password, Website, Phone, Gender (Radio), Course (Dropdown)<br>
+      <strong>b.</strong> Name: not empty and does not contain any numbers. &nbsp;
+      <strong>c.</strong> Username: not empty, no spaces and no special character except underscore (_).<br>
+      <strong>d.</strong> Phone: not empty, numbers only, and should start with 98/97/96. &nbsp;
+      <strong>e.</strong> Gender: not empty. &nbsp;
+      <strong>f.</strong> Address: not empty.<br>
+      <strong>g.</strong> Email: not empty and includes “@”. &nbsp;
+      <strong>h.</strong> Password: not empty, at least 8 characters with at least one digit, one upper case, one lowercase and one special character. &nbsp;
+      <strong>i.</strong> Course: a course has been selected.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <form id="registrationForm" novalidate onsubmit="validateForm(event)">
+        <div class="form-grid">
+          <div class="field" id="field-name">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" value="Rupesh Karki" placeholder="Letters only, no numbers">
+            <div class="error-msg" id="err-name"></div>
+          </div>
+
+          <div class="field" id="field-username">
+            <label for="username">Username *</label>
+            <input type="text" id="username" value="rupesh_123" placeholder="Letters, numbers and underscore only">
+            <div class="error-msg" id="err-username"></div>
+          </div>
+
+          <div class="field full" id="field-address">
+            <label for="address">Address *</label>
+            <input type="text" id="address" value="Kathmandu, Nepal" placeholder="Your address">
+            <div class="error-msg" id="err-address"></div>
+          </div>
+
+          <div class="field" id="field-email">
+            <label for="email">Email *</label>
+            <input type="email" id="email" value="rupesh@example.com" placeholder="name@example.com">
+            <div class="error-msg" id="err-email"></div>
+          </div>
+
+          <div class="field" id="field-phone">
+            <label for="phone">Phone *</label>
+            <input type="text" id="phone" value="9812345678" placeholder="Starts with 98, 97 or 96">
+            <div class="error-msg" id="err-phone"></div>
+          </div>
+
+          <div class="field" id="field-website">
+            <label for="website">Website <span class="muted">(optional)</span></label>
+            <input type="url" id="website" value="https://example.com" placeholder="https://example.com">
+            <div class="error-msg" id="err-website"></div>
+          </div>
+
+          <div class="field" id="field-password">
+            <label for="password">Password *</label>
+            <input type="password" id="password" value="Pass@1234" placeholder="At least 8 characters">
+            <div class="error-msg" id="err-password"></div>
+          </div>
+
+          <div class="field" id="field-course">
+            <label for="course">Course *</label>
+            <select id="course">
+              <option value="">-- Select Course --</option>
+              <option value="BCA" selected>BCA</option>
+              <option value="BCS">BCS</option>
+              <option value="BIT">BIT</option>
+              <option value="BSc CSIT">BSc CSIT</option>
+              <option value="BIM">BIM</option>
+            </select>
+            <div class="error-msg" id="err-course"></div>
+          </div>
+
+          <div class="field full" id="field-gender">
+            <label>Gender *</label>
+            <div class="radio-row">
+              <label><input type="radio" name="gender" value="Male" checked> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+            <div class="error-msg" id="err-gender"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn primary">Validate Form</button>
+          <button type="button" class="btn ghost" onclick="fillValid()">Load Valid Sample</button>
+          <button type="button" class="btn ghost" onclick="fillInvalid()">Load Invalid Sample</button>
+        </div>
+      </form>
+
+      <div id="formMessage" class="alert hidden"></div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 39 · Form Validation</footer>
+
+  <script>
+    let formAttempted = false;
+    const fieldIds = ['name', 'username', 'address', 'email', 'phone', 'website', 'password', 'course', 'gender'];
+
+    function val(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setError(field, message) {
+      const wrapper = document.getElementById('field-' + field);
+      const errorBox = document.getElementById('err-' + field);
+      wrapper.classList.remove('valid');
+      if (message) {
+        wrapper.classList.add('invalid');
+        errorBox.textContent = message;
+      } else {
+        wrapper.classList.remove('invalid');
+        errorBox.textContent = '';
+      }
+    }
+
+    function validateForm(event) {
+      if (event) event.preventDefault();
+      formAttempted = true;
+      const errors = {};
+      const name = val('name');
+      const username = val('username');
+      const address = val('address');
+      const email = val('email');
+      const phone = val('phone');
+      const password = document.getElementById('password').value;
+      const course = val('course');
+      const gender = document.querySelector('input[name="gender"]:checked');
+
+      // b. Name: not empty and no numbers
+      if (!name) errors.name = 'Name is required.';
+      else if (/[0-9]/.test(name)) errors.name = 'Name must not contain any numbers.';
+
+      // c. Username: not empty, no spaces, only letters, numbers and underscore
+      if (!username) errors.username = 'Username is required.';
+      else if (!/^[A-Za-z0-9_]+$/.test(username)) errors.username = 'Use letters, numbers and underscore only (no spaces or special characters).';
+
+      // f. Address: not empty
+      if (!address) errors.address = 'Address is required.';
+
+      // g. Email: not empty and includes @
+      if (!email) errors.email = 'Email is required.';
+      else if (!email.includes('@')) errors.email = 'Email must include the "@" symbol.';
+
+      // d. Phone: not empty, digits only, starts with 98/97/96
+      if (!phone) errors.phone = 'Phone number is required.';
+      else if (!/^[0-9]+$/.test(phone)) errors.phone = 'Phone must contain digits only.';
+      else if (!/^(98|97|96)/.test(phone)) errors.phone = 'Phone must start with 98, 97 or 96.';
+
+      // h. Password: non-empty, 8+ chars, digit, uppercase, lowercase, special character
+      if (!password) errors.password = 'Password is required.';
+      else if (password.length < 8 || !/[0-9]/.test(password) || !/[A-Z]/.test(password) ||
+               !/[a-z]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+        errors.password = 'At least 8 characters with one digit, one uppercase, one lowercase and one special character.';
+      }
+
+      // i. Course selection
+      if (!course) errors.course = 'Please select a course.';
+
+      // e. Gender
+      if (!gender) errors.gender = 'Please select a gender.';
+
+      // Website has no required condition; validate basic URL only if entered.
+      const website = val('website');
+      if (website && !/^https?:\/\/.+/i.test(website)) errors.website = 'Website should start with http:// or https://';
+
+      fieldIds.forEach(function (field) {
+        setError(field, errors[field] || '');
+        const wrapper = document.getElementById('field-' + field);
+        if (!errors[field] && formAttempted) {
+          wrapper.classList.add('valid');
+        } else {
+          wrapper.classList.remove('valid');
+        }
+      });
+
+      const messageBox = document.getElementById('formMessage');
+      const errorKeys = Object.keys(errors);
+      if (errorKeys.length > 0) {
+        messageBox.className = 'alert error';
+        messageBox.textContent = 'Validation failed: please fix the ' + errorKeys.length + ' highlighted field(s).';
+        const firstInvalid = document.querySelector('.field.invalid input, .field.invalid select');
+        if (firstInvalid) firstInvalid.focus();
+        return false;
+      }
+
+      messageBox.className = 'alert success';
+      messageBox.textContent = '✓ Form validated successfully! All fields meet the validation rules.';
+      return true;
+    }
+
+    function fillValid() {
+      document.getElementById('name').value = 'Rupesh Karki';
+      document.getElementById('username').value = 'rupesh_123';
+      document.getElementById('address').value = 'Kathmandu, Nepal';
+      document.getElementById('email').value = 'rupesh@example.com';
+      document.getElementById('phone').value = '9812345678';
+      document.getElementById('website').value = 'https://example.com';
+      document.getElementById('password').value = 'Pass@1234';
+      document.getElementById('course').value = 'BCA';
+      document.querySelector('input[name="gender"][value="Male"]').checked = true;
+      formAttempted = false;
+      document.getElementById('formMessage').className = 'alert hidden';
+      fieldIds.forEach(function (field) {
+        const wrapper = document.getElementById('field-' + field);
+        wrapper.classList.remove('invalid', 'valid');
+        document.getElementById('err-' + field).textContent = '';
+      });
+    }
+
+    function fillInvalid() {
+      document.getElementById('name').value = 'Rupesh 123';
+      document.getElementById('username').value = 'rupesh karki!';
+      document.getElementById('address').value = '';
+      document.getElementById('email').value = 'rupesh.example.com';
+      document.getElementById('phone').value = '9123456780';
+      document.getElementById('website').value = 'https://example.com';
+      document.getElementById('password').value = 'pass1234';
+      document.getElementById('course').value = '';
+      document.querySelectorAll('input[name="gender"]').forEach(function (radio) { radio.checked = false; });
+      validateForm();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Re-validate while typing after the first submit attempt.
+    document.getElementById('registrationForm').addEventListener('input', function () {
+      if (formAttempted) validateForm();
+    });
+    document.getElementById('registrationForm').addEventListener('change', function () {
+      if (formAttempted) validateForm();
+    });
+  </script>
+</body>
+</html>

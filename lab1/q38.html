@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q38 · Button Event Actions on a Paragraph · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .event-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .event-buttons .btn {
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .event-stage {
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafd;
+      min-height: 96px;
+      transition: background 0.2s;
+    }
+    #targetPara {
+      font-size: 12pt;
+      color: #172033;
+      margin: 0;
+      line-height: 1.75;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 38</span>
+    <nav><a href="q37.html">← Prev</a><a href="q39.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 38</span>
+      <h1>Button Event Actions on a Paragraph</h1>
+      <p class="question">Write JavaScript program with different button and paragraph and perform following event according to button pressed:<br>
+      <strong>Change Background</strong> · <strong>Change Paragraph Background</strong> · <strong>Hide Paragraph</strong> · <strong>Show Paragraph</strong> · <strong>Increase font Size by 2pt.</strong> · <strong>Decrease font Size by 2pt.</strong> · <strong>Reset font into 12 pt.</strong> · <strong>Change Text Color</strong></p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="event-buttons">
+        <button class="btn primary" onclick="changeBackground()">Change Background</button>
+        <button class="btn" onclick="changeParagraphBackground()">Change Paragraph Background</button>
+        <button class="btn" onclick="hideParagraph()">Hide Paragraph</button>
+        <button class="btn" onclick="showParagraph()">Show Paragraph</button>
+        <button class="btn" onclick="increaseFont()">Increase Font Size by 2pt</button>
+        <button class="btn" onclick="decreaseFont()">Decrease Font Size by 2pt</button>
+        <button class="btn" onclick="resetFont()">Reset Font to 12pt</button>
+        <button class="btn" onclick="changeTextColor()">Change Text Color</button>
+      </div>
+      <div class="event-stage" id="stage">
+        <p id="targetPara">This is the paragraph. Click the buttons above to change the page background, paragraph background, visibility, font size (starts at 12pt) and text color.</p>
+      </div>
+      <div class="output">
+        <h3>Event Log</h3>
+        <div class="log" id="status"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 38 · Button Event Actions on a Paragraph</footer>
+
+  <script>
+    const para = document.getElementById('targetPara');
+    const stage = document.getElementById('stage');
+    let fontSize = 12;
+    let bgIndex = 0;
+    let paraBgIndex = 0;
+    let colorIndex = 0;
+
+    const pageBackgrounds = ['#fef3c7', '#e0f2fe', '#dcfce7', '#fae8ff', '#f1f5f9'];
+    const paragraphBackgrounds = ['#fef3c7', '#dbeafe', '#dcfce7', '#fce7f3', '#ede9fe'];
+    const textColors = ['#b91c1c', '#1d4ed8', '#7c3aed', '#0f766e', '#172033'];
+
+    function logEvent(message) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = message;
+      document.getElementById('status').appendChild(line);
+    }
+
+    function changeBackground() {
+      const color = pageBackgrounds[bgIndex % pageBackgrounds.length];
+      bgIndex++;
+      document.body.style.background = color;
+      logEvent('Change Background → page background set to ' + color);
+    }
+
+    function changeParagraphBackground() {
+      const color = paragraphBackgrounds[paraBgIndex % paragraphBackgrounds.length];
+      paraBgIndex++;
+      para.style.backgroundColor = color;
+      logEvent('Change Paragraph Background → paragraph background set to ' + color);
+    }
+
+    function hideParagraph() {
+      para.style.display = 'none';
+      logEvent('Hide Paragraph → paragraph hidden (display: none)');
+    }
+
+    function showParagraph() {
+      para.style.display = 'block';
+      logEvent('Show Paragraph → paragraph visible again');
+    }
+
+    function increaseFont() {
+      fontSize += 2;
+      para.style.fontSize = fontSize + 'pt';
+      logEvent('Increase Font Size → now ' + fontSize + 'pt');
+    }
+
+    function decreaseFont() {
+      if (fontSize <= 2) {
+        logEvent('Decrease Font Size → already at minimum 2pt');
+        return;
+      }
+      fontSize = Math.max(2, fontSize - 2);
+      para.style.fontSize = fontSize + 'pt';
+      logEvent('Decrease Font Size → now ' + fontSize + 'pt');
+    }
+
+    function resetFont() {
+      fontSize = 12;
+      para.style.fontSize = '12pt';
+      logEvent('Reset Font → font size reset to 12pt');
+    }
+
+    function changeTextColor() {
+      const color = textColors[colorIndex % textColors.length];
+      colorIndex++;
+      para.style.color = color;
+      logEvent('Change Text Color → paragraph text color set to ' + color);
+    }
+
+    logEvent('Initial state: font size 12pt, paragraph visible.');
+  </script>
+</body>
+</html>

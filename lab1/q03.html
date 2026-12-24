@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q3 · Count Vowels in a String · Lab 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html">← Lab 1</a>
+    <span class="crumb">Question 03</span>
+    <nav><a href="q02.html">← Prev</a><a href="q04.html">Next →</a></nav>
+  </header>
+
+  <main class="page">
+    <section class="card question-card">
+      <span class="q-label">Question 03</span>
+      <h1>Count Vowels in a String</h1>
+      <p class="question">Write a JavaScript function that accepts a string as a parameter and counts the number of vowels within the string.</p>
+    </section>
+
+    <section class="card demo">
+      <h2>Live Demo</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="str">Enter a string</label>
+          <input type="text" id="str" value="JavaScript Programming">
+        </div>
+        <div class="stat">
+          <div class="k">Number of Vowels</div>
+          <div class="v brand" id="result">6</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="run()">Count Vowels</button>
+        <button class="btn ghost" onclick="trySample('webmaster')">Try 'webmaster'</button>
+      </div>
+      <div class="output">
+        <h3>Output</h3>
+        <pre id="detail"></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">Lab 1 · Question 03 · Count Vowels in a String</footer>
+
+  <script>
+    function countVowels(str) {
+      const matches = str.match(/[aeiou]/gi);
+      return matches ? matches.length : 0;
+    }
+
+    function run(value) {
+      const input = document.getElementById('str');
+      if (value !== undefined) input.value = value;
+      const text = input.value;
+      const count = countVowels(text);
+      const vowels = (text.match(/[aeiou]/gi) || []).join(', ');
+      document.getElementById('result').textContent = count;
+      document.getElementById('detail').textContent =
+        "countVowels('" + text + "')  →  " + count +
+        (vowels ? '\nVowels found: ' + vowels.toLowerCase() : '\nNo vowels found.');
+    }
+
+    document.getElementById('str').addEventListener('input', () => run());
+    run();
+  </script>
+</body>
+</html>
