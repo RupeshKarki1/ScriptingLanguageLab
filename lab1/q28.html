@@ -27,36 +27,21 @@
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
-        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-        background: linear-gradient(160deg, #f4f7fb 0%, #e8eefc 100%);
-        color: #172033;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
         min-height: 100vh;
-        padding: 42px 20px 60px;
+        padding: 28px 20px;
         line-height: 1.5;
       }
-      .back-link {
-        position: fixed;
-        top: 14px;
-        left: 16px;
-        font-size: 14px;
-        font-weight: 700;
-        color: #3152c9;
-        text-decoration: none;
-        background: rgba(255,255,255,.92);
-        border: 1px solid #dce4ef;
-        border-radius: 999px;
-        padding: 7px 14px;
-        box-shadow: 0 6px 18px rgba(23,32,51,.08);
-      }
-      .back-link:hover { text-decoration: underline; }
       .wrapper {
-        max-width: 820px;
+        max-width: 780px;
         margin: 0 auto;
         background: #ffffff;
-        border: 1px solid #dce4ef;
-        border-radius: 20px;
-        padding: 30px 34px 36px;
-        box-shadow: 0 18px 44px rgba(23,32,51,.10);
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
       }
       h1 {
         margin: 0 0 6px;
@@ -69,51 +54,41 @@
       h2 {
         margin: 0 0 16px;
         text-align: center;
-        font-size: clamp(16px, 2.2vw, 21px);
-        color: #3152c9;
+        font-size: 18px;
+        color: #000000;
         font-weight: 700;
       }
       .date-time {
         width: fit-content;
-        margin: 0 auto 22px;
-        padding: 9px 22px;
-        border-radius: 999px;
+        margin: 0 auto 20px;
+        padding: 8px 18px;
+        border-radius: 2px;
         color: #ffffff;
-        font-weight: 800;
-        font-size: 16px;
-        letter-spacing: .03em;
+        font-weight: 700;
+        font-size: 15px;
         transition: background-color .4s;
-        box-shadow: 0 6px 16px rgba(23,32,51,.14);
+        box-shadow: none;
       }
       ul {
         list-style: none;
         margin: 0;
         padding: 0;
         display: grid;
-        gap: 11px;
+        gap: 8px;
       }
       li {
-        padding: 14px 18px;
-        border-radius: 12px;
+        padding: 10px 14px;
+        border-radius: 2px;
         font-weight: 700;
-        font-size: 15.5px;
-        letter-spacing: .01em;
-        box-shadow: 0 4px 12px rgba(23,32,51,.08);
-        transition: background-color .4s, transform .15s;
+        font-size: 15px;
+        box-shadow: none;
+        transition: background-color .4s;
       }
-      li:hover { transform: translateX(4px); }
       li.done { color: #ffffff; }
       li.ongoing { color: #3b2f04; }
       li.coming { color: #ffffff; }
     `;
     document.head.appendChild(style);
-
-    // Back link (created with JavaScript too)
-    const backLink = document.createElement('a');
-    backLink.className = 'back-link';
-    backLink.href = 'index.html';
-    backLink.textContent = '← Lab 1';
-    document.body.appendChild(backLink);
 
     // a. Year color changes every 1 second
     const h1 = document.querySelector('h1');
