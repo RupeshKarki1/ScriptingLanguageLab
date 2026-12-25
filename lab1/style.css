@@ -431,3 +431,213 @@ textarea { min-height: 70px; }
 .output pre, pre.output-pre { font-size: 12.5px; line-height: 1.5; }
 .log { font-size: 12px; line-height: 1.45; }
 .log .line { padding: 2px 0; }
+
+/* Plain output style for printed program screenshots */
+body {
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  line-height: 1.5 !important;
+}
+.topbar, .footer { display: none !important; }
+.page {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 28px 34px !important;
+  display: block !important;
+}
+.page-wide { max-width: 1500px !important; }
+.page-medium { max-width: 1250px !important; }
+.page:not(.report-page) .question-card,
+.page:not(.report-page) .demo h2 { display: none !important; }
+.page:not(.report-page) .card {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 16px !important;
+}
+.page:not(.report-page) .mini-card,
+.page:not(.report-page) .stat,
+.page:not(.report-page) .output,
+.page:not(.report-page) .note,
+.page:not(.report-page) .alert,
+.page:not(.report-page) .result-highlight,
+.page:not(.report-page) .console,
+.page:not(.report-page) .event-stage,
+.page:not(.report-page) .effects-stage {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.page:not(.report-page) .mini-card,
+.page:not(.report-page) .stat,
+.page:not(.report-page) .result-highlight {
+  border: 1px solid #cfcfcf !important;
+  padding: 10px 12px !important;
+}
+.page:not(.report-page) .output {
+  border: 1px solid #cfcfcf !important;
+  padding: 10px 12px !important;
+  margin-top: 12px !important;
+}
+.page:not(.report-page) .note {
+  border: none !important;
+  border-left: 2px solid #999999 !important;
+  padding: 4px 10px !important;
+  color: #333333 !important;
+  font-size: 13px !important;
+}
+.page:not(.report-page) .alert {
+  border: 1px solid #999999 !important;
+  padding: 8px 11px !important;
+  font-weight: 600 !important;
+  margin-top: 10px !important;
+}
+.page:not(.report-page) .console {
+  border: 1px solid #aaaaaa !important;
+  padding: 10px 12px !important;
+}
+.page:not(.report-page) .event-stage {
+  border: 1px dashed #999999 !important;
+  padding: 14px !important;
+}
+.page:not(.report-page) .effects-stage {
+  border: 1px dashed #999999 !important;
+}
+.page:not(.report-page) h1,
+.page:not(.report-page) h2,
+.page:not(.report-page) h3,
+.page:not(.report-page) .section-title,
+.page:not(.report-page) .stat .k,
+.page:not(.report-page) .stat .v,
+.page:not(.report-page) .result-big,
+.page:not(.report-page) .result-highlight .big,
+.page:not(.report-page) .output h3,
+.page:not(.report-page) .mini-card h3 {
+  color: #000000 !important;
+}
+.page:not(.report-page) .stat .k,
+.page:not(.report-page) .output h3,
+.page:not(.report-page) .mini-card h3 {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+.page:not(.report-page) .stat .v { font-size: 18px !important; }
+.page:not(.report-page) .badge,
+.page:not(.report-page) .badge.ok,
+.page:not(.report-page) .badge.bad,
+.page:not(.report-page) .badge.info,
+.page:not(.report-page) .badge.warn,
+.page:not(.report-page) .badge.pass,
+.page:not(.report-page) .badge.fail,
+.page:not(.report-page) .chip,
+.page:not(.report-page) .chip.green,
+.page:not(.report-page) .chip.red,
+.page:not(.report-page) .chip.yellow {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 1px solid #999999 !important;
+  border-radius: 2px !important;
+  padding: 1px 6px !important;
+  font-weight: 700 !important;
+}
+.page:not(.report-page) .chip { border: none !important; padding: 0 4px !important; }
+.page:not(.report-page) .legend span {
+  background: #ffffff !important;
+  border: 1px solid #cccccc !important;
+  color: #000000 !important;
+}
+.page:not(.report-page) table.data {
+  background: #ffffff !important;
+  border-collapse: collapse !important;
+  border: 1px solid #999999 !important;
+}
+.page:not(.report-page) table.data th {
+  background: #f0f0f0 !important;
+  color: #000000 !important;
+  border: 1px solid #999999 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+.page:not(.report-page) table.data td {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #cccccc !important;
+}
+.page:not(.report-page) table.data tr,
+.page:not(.report-page) table.data tbody tr:nth-child(even) { background: #ffffff !important; }
+.page:not(.report-page) .btn,
+.page:not(.report-page) .btn.primary,
+.page:not(.report-page) .btn.ghost,
+.page:not(.report-page) .btn.danger {
+  background: #f5f5f5 !important;
+  color: #000000 !important;
+  border: 1px solid #666666 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  padding: 7px 13px !important;
+  font-size: 13px !important;
+}
+.page:not(.report-page) .btn:hover { background: #eaeaea !important; }
+.page:not(.report-page) input[type="text"],
+.page:not(.report-page) input[type="number"],
+.page:not(.report-page) input[type="date"],
+.page:not(.report-page) input[type="datetime-local"],
+.page:not(.report-page) input[type="password"],
+.page:not(.report-page) input[type="url"],
+.page:not(.report-page) input[type="email"],
+.page:not(.report-page) select,
+.page:not(.report-page) textarea {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #888888 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.page:not(.report-page) input:focus,
+.page:not(.report-page) select:focus,
+.page:not(.report-page) textarea:focus {
+  border-color: #333333 !important;
+  box-shadow: none !important;
+}
+.page:not(.report-page) .radio-row label { color: #000000 !important; }
+.page:not(.report-page) .log { color: #000000 !important; font-family: Consolas, "Courier New", monospace !important; }
+.page:not(.report-page) .log .line { border-bottom: 1px dashed #cccccc !important; }
+.page:not(.report-page) .icon-btn { background: #ffffff !important; border: 1px solid #888888 !important; color: #000000 !important; }
+.page:not(.report-page) #effectBox { background: #ffffff !important; color: #000000 !important; border: 1px solid #555555 !important; box-shadow: none !important; }
+.page:not(.report-page) .back-link { display: none !important; }
+.page:not(.report-page) a { color: #000000 !important; }
+.page:not(.report-page) .result-pre,
+.page:not(.report-page) pre.result-pre,
+.page:not(.report-page) .output pre { color: #000000 !important; }
+
+.page:not(.report-page) table.data { border-radius: 0 !important; }
+.page:not(.report-page) .movies-table th {
+  background: #f0f0f0 !important;
+  color: #000000 !important;
+  border: 1px solid #999999 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+}
+.page:not(.report-page) .movies-table td {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #cccccc !important;
+}
+.page:not(.report-page) .movies-table tr:nth-child(even) td { background: #ffffff !important; }
+.page:not(.report-page) .movies-table .rating {
+  background: transparent !important;
+  color: #000000 !important;
+  padding: 0 !important;
+}
+.page:not(.report-page) #effectLog { background: #ffffff !important; border: 1px solid #cfcfcf !important; padding: 10px 12px !important; }
+
